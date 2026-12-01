@@ -1,0 +1,1870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RePort — Modular USB-C Laptop Cooling Stand &amp; Riser Bar | Design-a-Thon Showcase</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#060a10; --bg2:#0a111a; --panel:#0d1622; --panel2:#121e2e; --line:#1b2c3e; --line2:#263e56;
+  --fg:#e4eef6; --mute:#8ba0b4; --cyan:#19d5ff; --blue:#2f6bff; --ok:#2ee67a; --bad:#ff4d5a; --warn:#ffb020;
+  --display:'Barlow Condensed','Arial Narrow',sans-serif; --body:'IBM Plex Sans',system-ui,sans-serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#0d1b2c 0%,var(--bg) 55%);color:var(--fg);font-family:var(--body);font-size:15.5px;line-height:1.65;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:.98;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,5.5vw,60px)}
+h3{font-size:23px;letter-spacing:.03em}
+p{margin:0 0 1em;max-width:62ch}
+.mono{font-family:var(--mono);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.wrap{max-width:1200px;margin:0 auto}
+
+/* Sticky Product Showcase Nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(6,10,16,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:0 max(16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:40;background:var(--bg)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:56px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-family:var(--display);font-size:24px;letter-spacing:.08em;white-space:nowrap}
+.brand b i{color:var(--cyan);font-style:normal}
+.badge-pill{font:500 10.5px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);
+  border:1px solid rgba(25,213,255,.4);background:rgba(25,213,255,.08);padding:5px 9px;border-radius:999px;white-space:nowrap}
+nav .links{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;min-width:0}
+nav .links a{color:var(--mute);text-decoration:none;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;padding:4px 0;transition:color .15s}
+nav .links a:hover,nav .links a:focus-visible{color:var(--cyan);outline:none}
+.nav-cta{background:var(--cyan);color:#021018;text-decoration:none;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  padding:9px 14px;border-radius:4px;white-space:nowrap;transition:transform .15s,box-shadow .15s}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 18px rgba(25,213,255,.35)}
+
+section{padding-block:80px;border-bottom:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline;margin-bottom:24px}
+.sh .mono{color:var(--cyan)}
+.lead{font-size:18px;color:#c2d2e0;max-width:62ch}
+
+/* Product Showcase Hero */
+.hero{padding-top:44px;padding-bottom:64px;border-bottom:1px solid var(--line)}
+.hero-kicker{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.hero-top{display:grid;grid-template-columns:1.15fr .85fr;gap:28px 48px;align-items:end;margin-bottom:28px}
+.hero h1{font-size:clamp(54px,9vw,112px);letter-spacing:.01em}
+.hero h1 span{display:block;font-size:.36em;letter-spacing:.12em;color:var(--cyan);margin-top:.3em;font-weight:600}
+.hero-pitch{display:flex;flex-direction:column;gap:16px}
+.hero-pitch p{margin:0;color:#c4d4e2;font-size:16px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn-hero{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font:600 12px/1 var(--mono);letter-spacing:.08em;
+  text-transform:uppercase;padding:12px 18px;border-radius:4px;border:1px solid var(--line2);color:var(--fg);background:var(--panel);transition:all .15s}
+.btn-hero.primary{background:var(--cyan);border-color:var(--cyan);color:#021018}
+.btn-hero.primary:hover{box-shadow:0 0 24px rgba(25,213,255,.4)}
+.btn-hero:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn-hero.primary:hover{color:#021018}
+
+/* 3D Interactive Stage */
+.stage{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:8px;
+  background:radial-gradient(circle at 50% 45%,#0d1b2a 0%,#05090f 75%),
+  linear-gradient(var(--line) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/40px 40px;
+  box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.stage canvas{display:block;width:100%;height:min(68vh,580px);min-height:380px;cursor:grab;background:transparent}
+.stage canvas:active{cursor:grabbing}
+.stage.tall canvas{height:min(72vh,640px)}
+.tag{position:absolute;left:14px;top:12px;pointer-events:none;background:rgba(6,10,16,0.82);backdrop-filter:blur(6px);padding:5px 9px;border:1px solid var(--line2);border-radius:4px;z-index:4}
+.tag.r{left:auto;right:14px;text-align:right}
+
+/* Port Labels Overlay & Inspector Card */
+.port-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3}
+.plab{position:absolute;transform:translate(-50%,-50%);font:500 10px/1.1 var(--mono);letter-spacing:.08em;text-transform:uppercase;
+  color:#dce7f0;background:rgba(7,11,17,0.86);border:1px solid var(--line2);padding:3px 7px;border-radius:3px;white-space:nowrap;
+  pointer-events:auto;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.plab:hover,.plab.active{border-color:var(--cyan);color:#021018;background:var(--cyan)}
+.port-card{position:absolute;left:14px;bottom:14px;z-index:5;width:min(370px,calc(100% - 28px));border-radius:6px;
+  background:rgba(12,19,28,0.95);backdrop-filter:blur(12px);border:1px solid var(--cyan);padding:14px 16px;
+  box-shadow:0 16px 36px rgba(0,0,0,0.7);transition:opacity .2s,transform .2s}
+.port-card.hidden{opacity:0;pointer-events:none;transform:translateY(8px)}
+.port-card-hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.port-card-hd .mono{color:var(--cyan);font-size:10.5px}
+.port-card-close{background:transparent;border:1px solid var(--line2);color:var(--mute);min-height:24px;padding:2px 7px;font-size:10px;border-radius:3px;cursor:pointer}
+.port-card-close:hover{border-color:var(--cyan);color:var(--cyan)}
+.port-card h4{margin:0 0 5px;font-family:var(--display);font-size:23px;text-transform:uppercase;letter-spacing:.03em;color:#fff;line-height:1.1}
+.port-card p{margin:0;font-size:13.5px;line-height:1.45;color:#c4d3df;max-width:none}
+.port-card .spec-pill{display:inline-block;margin-top:8px;font:500 10.5px var(--mono);color:var(--ok);border:1px solid rgba(46,230,122,0.4);padding:2px 8px;border-radius:3px;background:rgba(46,230,122,0.08)}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;padding:14px 0 18px;align-items:center}
+.grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.grp>.mono{margin-right:4px}
+button,.btn{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg);background:var(--panel);
+  border:1px solid var(--line2);border-radius:4px;padding:9px 11px;cursor:pointer;min-height:36px;transition:all .15s}
+button:hover{border-color:var(--cyan);color:var(--cyan)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button[aria-pressed="true"],button.on{background:var(--cyan);color:#021018;border-color:var(--cyan);font-weight:600}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button.primary:hover{background:var(--cyan);border-color:var(--cyan);color:#021018}
+
+/* Key Value Proposition Strip */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:8px}
+.fact-box{background:var(--panel);border:1px solid var(--line2);border-radius:6px;padding:16px 18px}
+.fact-box b{display:block;font-family:var(--display);font-size:36px;font-weight:700;line-height:1;letter-spacing:.02em;color:#fff}
+.fact-box b small{font-size:.48em;color:var(--cyan);margin-left:3px}
+.fact-box span{display:block;margin-top:6px}
+
+/* Problem & Design-a-Thon Challenge Statement */
+.challenge-banner{background:linear-gradient(135deg,rgba(25,213,255,.08),rgba(47,107,255,.08));border:1px solid rgba(25,213,255,.35);
+  border-radius:8px;padding:24px 28px;margin-bottom:36px}
+.challenge-banner .mono{color:var(--cyan);display:block;margin-bottom:8px}
+.challenge-banner p{font-size:18px;line-height:1.55;color:#eef6fc;margin:0;max-width:none;font-weight:500}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:32px 56px;align-items:center}
+.big{font-family:var(--display);font-size:clamp(68px,11vw,124px);line-height:.9;color:var(--bad);font-weight:700}
+.big small{font-size:.35em;color:var(--mute);letter-spacing:.06em;margin-left:6px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+.cmp>div{padding:24px;min-width:0;border:1px solid var(--line2);border-radius:8px;background:var(--bg2)}
+.cmp>div+div{background:var(--panel);border-color:rgba(46,230,122,.35)}
+.cmp h3{margin:6px 0 14px}
+.cmp ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.cmp li{counter-increment:s;padding:10px 0 10px 34px;border-top:1px solid var(--line);position:relative;color:#c2d2e0}
+.cmp li::before{content:counter(s);position:absolute;left:0;top:10px;font:500 12px var(--mono);color:var(--mute);width:22px;height:22px;border:1px solid var(--line2);border-radius:3px;display:grid;place-items:center}
+.cmp .res{margin-top:14px;font-family:var(--display);font-size:26px;text-transform:uppercase;letter-spacing:.04em}
+.cmp .bad{color:var(--bad)} .cmp .good{color:var(--ok)}
+
+/* Product Ecosystem / 3-Tier Architecture */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:32px}
+.tier-card{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.tier-num{font:600 11px var(--mono);color:var(--cyan);letter-spacing:.12em;text-transform:uppercase}
+.tier-card p{margin:0;color:#b8c8d8;font-size:14.5px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px}
+.card{padding:20px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);min-width:0;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.card h3{margin:8px 0 6px}
+.card p{margin:0;color:#aebfcd;font-size:14px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+
+/* Exploded */
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.legend div{padding:14px 16px;border:1px solid var(--line2);border-radius:6px;background:var(--panel);font-size:13.5px;color:#aebfcd}
+.legend b{display:block;color:var(--fg);font-weight:600;margin-bottom:3px}
+
+/* Interactive Demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:0;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.demo .stage{border:0;border-radius:0;border-right:1px solid var(--line2);box-shadow:none}
+.side{padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0;background:var(--panel)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps button{width:100%;text-align:left;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;border:0;border-radius:0;border-top:1px solid var(--line);
+  background:transparent;padding:10px 0;text-transform:none;letter-spacing:0;font:500 14px/1.35 var(--body);color:var(--mute)}
+.steps button i{font:500 12px var(--mono);font-style:normal;width:24px;height:24px;border:1px solid var(--line2);border-radius:3px;display:grid;place-items:center}
+.steps button.on{color:var(--fg);background:transparent}
+.steps button.on i{background:var(--cyan);color:#021018;border-color:var(--cyan)}
+.steps button.done i{border-color:var(--ok);color:var(--ok)}
+.msg{border:1px solid var(--line2);border-radius:6px;padding:12px 14px;background:var(--bg);font-size:14px;min-height:92px;color:#c4d3df}
+.msg b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;font-weight:500}
+.hud{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ports{display:grid;gap:6px;font:500 12px var(--mono)}
+.ports div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:5px;letter-spacing:.06em}
+.pill{padding:1px 7px;border:1px solid currentColor;border-radius:3px;font-size:11px}
+.pill.ok{color:var(--ok)} .pill.bad{color:var(--bad)} .pill.off{color:var(--mute)} .pill.sel{color:var(--cyan)}
+.mon{border:1px solid var(--line2);border-radius:4px;aspect-ratio:16/10;background:#02060a;display:grid;place-items:center;text-align:center;font:500 11px var(--mono);letter-spacing:.08em;color:var(--mute);padding:6px;position:relative;overflow:hidden}
+.mon.live{color:var(--ok);background:linear-gradient(135deg,#031a1c,#05223a)}
+.mon.live::after{content:"";position:absolute;left:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg,transparent,rgba(25,213,255,.22),transparent);animation:sweep 2.2s linear infinite}
+@keyframes sweep{to{left:110%}}
+
+/* Specs */
+.bp{border:1px solid var(--line2);border-radius:8px;background:
+  linear-gradient(rgba(25,213,255,.07) 1px,transparent 1px) 0 0/20px 20px,linear-gradient(90deg,rgba(25,213,255,.07) 1px,transparent 1px) 0 0/20px 20px,#051019;padding:16px;margin-bottom:32px}
+.bp svg{display:block;width:100%;height:auto}
+.bp .row{display:grid;grid-template-columns:1fr;gap:18px}
+svg text{font-family:'IBM Plex Mono',monospace;fill:#7fd6ee;font-size:9.5px;letter-spacing:.05em}
+svg .o{fill:none;stroke:#7fd6ee;stroke-width:1.2}
+svg .t{fill:none;stroke:#3d7f92;stroke-width:.8;stroke-dasharray:3 2}
+svg .f{fill:rgba(25,213,255,.08);stroke:#7fd6ee;stroke-width:1}
+svg .d{stroke:#e8c46a;stroke-width:.8;fill:none}
+svg text.dt{fill:#e8c46a}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th,.tbl td{text-align:left;padding:13px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl th{font:500 11.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);width:32%}
+.tbl td{color:#c8d7e4}
+.tblwrap{overflow-x:auto;border:1px solid var(--line2);border-radius:8px;background:var(--panel)}
+.tbl tr:first-child th,.tbl tr:first-child td{border-top:0}
+
+/* Sustainability & Judging Rubric Alignment */
+.calc{border:1px solid var(--line2);border-radius:8px;padding:24px;background:var(--panel)}
+.calc label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.calc output{color:var(--cyan)}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:14px 0 20px;height:28px}
+.bars{display:grid;gap:16px}
+.bar2{display:grid;gap:6px}
+.bar2 .top{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:#c4d3df;flex-wrap:wrap}
+.track{height:14px;background:var(--bg);border:1px solid var(--line2);border-radius:3px;overflow:hidden}
+.fill{height:100%;transition:width .35s ease}
+.note{font-size:12.5px;color:var(--mute);margin-top:16px;max-width:none}
+.life{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:32px}
+.life div{padding:20px;border:1px solid var(--line2);border-radius:8px;background:var(--panel);min-width:0}
+.life b{display:block;font-family:var(--display);font-size:42px;line-height:1;letter-spacing:.02em;color:var(--cyan);font-weight:700}
+.life span{font-size:13.5px;color:#b8c8d8;display:block;margin-top:6px}
+
+/* Design-a-Thon Pitch & Judging Highlights */
+.rubric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:24px}
+.rubric-card{background:var(--panel);border:1px solid var(--line2);border-radius:8px;padding:22px}
+.rubric-card .mono{color:var(--ok);display:block;margin-bottom:6px}
+.rubric-card p{margin:8px 0 0;font-size:14px;color:#b9c9d6}
+
+footer{padding-block:44px;color:var(--mute);font-size:13px}
+footer .f-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+
+@media (max-width:860px){
+  .hero-top,.split,.demo,.tiers,.cmp{grid-template-columns:1fr}
+  .demo .stage{border-right:0;border-bottom:1px solid var(--line2)}
+  section{padding-block:56px}
+  .nav-cta{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mon.live::after{animation:none}.fill{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="brand">
+    <b>RE<i>PORT</i></b>
+    <span class="badge-pill">Design-a-Thon 2026</span>
+  </div>
+  <div class="links">
+    <a href="#overview">Showcase</a>
+    <a href="#problem">Problem</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#exploded">Exploded 3D</a>
+    <a href="#replace">Live Demo</a>
+    <a href="#specs">Blueprints</a>
+    <a href="#impact">Impact</a>
+  </div>
+  <a href="#replace" class="nav-cta">Try Live Swap &rarr;</a>
+</div></nav>
+
+<main>
+<section class="hero" id="overview"><div class="wrap">
+  <div class="hero-kicker">
+    <span class="badge-pill">Hardware &amp; Circular Design Prototype</span>
+    <span class="mono">Modular USB-C Cooling Dock &amp; Ergonomic Riser</span>
+  </div>
+  <div class="hero-top">
+    <h1>RePort<span>The Last Laptop Stand &amp; Hub You’ll Ever Buy</span></h1>
+    <div class="hero-pitch">
+      <p>A 3-tier modular workstation combining a <strong>looped active-cooling base</strong> (dual 80 mm fans), <strong>twin articulated stand legs</strong>, and a <strong>300 mm USB-C hub bar</strong> with side port wings and four hot-swappable cartridges.</p>
+      <div class="hero-actions">
+        <a href="#replace" class="btn-hero primary">Test 10-Second Port Swap</a>
+        <a href="#exploded" class="btn-hero">Inspect Exploded Stack</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="cvHero" aria-label="Interactive 3D showcase of the RePort modular laptop cooling stand"></canvas>
+    <div class="port-labels" id="portLabels"></div>
+    <div class="tag mono">Interactive 3D &middot; Drag to orbit &middot; Click &ldquo;Port labels&rdquo; or tap any port</div>
+    <div class="tag r mono" id="heroView">View: iso &middot; Fan: high</div>
+    <div class="port-card hidden" id="portCard">
+      <div class="port-card-hd">
+        <span class="mono" id="pcTier">INTERACTIVE PORT INSPECTOR</span>
+        <button class="port-card-close" id="pcClose" aria-label="Close port info">✕</button>
+      </div>
+      <h4 id="pcName">Click any port on the stand</h4>
+      <p id="pcUse">Select any front cartridge, side wing port, or rear riser port in the 3D view (or click a port label) to highlight it and see its use case.</p>
+      <span class="spec-pill" id="pcSpec">19 TOTAL PORTS &amp; SLOTS</span>
+    </div>
+  </div>
+
+  <div class="bar">
+    <div class="grp"><span class="mono">Views</span>
+      <button data-v="iso" class="on">Iso</button><button data-v="front">Front</button><button data-v="rear">Rear</button><button data-v="top">Top</button><button data-v="side">Side</button></div>
+    <div class="grp"><span class="mono">Inspect</span>
+      <button data-c="fans">Cooling fans</button><button data-c="loop">Base loop</button><button data-c="stands">2 Stands</button><button data-c="screw">M3 screws</button><button data-c="slots">Cartridges</button><button data-c="rearports">Rear ports</button><button data-c="sideports">Right ports</button><button data-c="sideL">Left ports</button></div>
+    <div class="grp"><span class="mono">Tilt</span><button data-a="0" aria-pressed="false" title="Flat travel & backpack mode">0&deg; Travel</button><button data-a="10" aria-pressed="true">10&deg;</button><button data-a="24" aria-pressed="false">24&deg;</button></div>
+    <div class="grp"><span class="mono">Fans</span><button data-f="0" aria-pressed="false">Off</button><button data-f="1" aria-pressed="false">Low</button><button data-f="2" aria-pressed="true">High</button></div>
+    <div class="grp"><button id="lblBtn" aria-pressed="false">Port labels</button><button id="spinBtn" aria-pressed="true">360&deg; orbit</button><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&minus;</button></div>
+  </div>
+
+  <div class="facts">
+    <div class="fact-box"><b>342 &times; 290<small>mm</small></b><span class="mono">Looped cooling base</span></div>
+    <div class="fact-box"><b>2 &times; 80<small>mm</small></b><span class="mono">Active rear intake fans</span></div>
+    <div class="fact-box"><b>0&deg; / 10&deg; / 24&deg;</b><span class="mono">Travel flat &amp; desk tilt angles</span></div>
+    <div class="fact-box"><b>4 + 15</b><span class="mono">Hot-swap &amp; fixed ports</span></div>
+    <div class="fact-box"><b>~92<small>%</small></b><span class="mono">Less e-waste per failure</span></div>
+  </div>
+</div></section>
+
+<section id="problem"><div class="wrap">
+  <div class="sh"><span class="mono">01 / Design-a-Thon Problem Statement</span><h2>Sealed docks turn single-port wear into landfill waste</h2></div>
+
+  <div class="challenge-banner">
+    <span class="mono">Core Problem Statement</span>
+    <p>&ldquo;Conventional USB-C hubs and laptop cooling docks permanently seal high-wear connectors and cooling fans inside glued enclosures—forcing users to discard the entire device when a single HDMI port bends or a fan bearing wears out. RePort decouples thermal cooling, ergonomic support, and I/O connectivity into tool-free, hot-swappable modules so users replace only what fails.&rdquo;</p>
+  </div>
+
+  <div class="split">
+    <div><div class="big">62<small>Mt</small></div>
+      <p class="lead">of electronic waste was generated globally in 2022, with only 22.3% formally collected and recycled (UN Global E-waste Monitor 2024).</p></div>
+    <div><p>Every day, millions of multi-port adapters and cooling stands are thrown away because a single high-stress port—most commonly HDMI or USB-A—loses contact, or dust chokes a non-removable fan.</p>
+      <p>Meanwhile, sealed hubs cannot evolve with new display or storage standards. Upgrading from 1080p to 4K 60 Hz or adding NVMe storage means buying an entirely new unit.</p></div>
+  </div>
+
+  <div class="cmp">
+    <div><span class="mono">Status Quo · Sealed Cooling Dock</span><h3>Linear &ldquo;Take-Make-Waste&rdquo;</h3>
+      <ol><li>HDMI connector loosens or cooling fan rattles after 14 months</li><li>Glued plastic shell cracks open if repair is attempted</li><li>Working controller IC, USB ports, and chassis go to e-waste</li><li>User pays full retail price for a complete replacement dock</li></ol>
+      <div class="res bad">Outcome: 100% of unit discarded</div></div>
+    <div><span class="mono">RePort · Circular Modular Architecture</span><h3>Repairable &amp; Future-Proof</h3>
+      <ol><li>HDMI connector fails from daily cable strain</li><li>Press release lever and slide out the 14 g HDMI cartridge</li><li>Click a fresh replacement cartridge into the same bay</li><li>Base fans, twin stands, and remaining 18 ports never stop</li></ol>
+      <div class="res good">Outcome: 1 cartridge replaced (0 tools)</div></div>
+  </div>
+</div></section>
+
+<section id="architecture"><div class="wrap">
+  <div class="sh"><span class="mono">02 / Product Architecture</span><h2>Three integrated tiers, seven serviceable modules</h2></div>
+  <p class="lead" style="margin-bottom:28px">Engineered for desktop ergonomics, active thermal dissipation, and flat-pack laser/CNC manufacturability.</p>
+
+  <div class="tiers">
+    <div class="tier-card">
+      <span class="tier-num">Tier 01 · Base &amp; Thermal Deck</span>
+      <h3>Looped Cooling Base</h3>
+      <p>A 342 &times; 290 mm anodized aluminium base with a clean, port-free curved front retention loop that prevents laptop slip, housing dual 80 mm axial fans, a Qi wireless charger, and an accessory tray.</p>
+    </div>
+    <div class="tier-card">
+      <span class="tier-num">Tier 02 · Structural Elevation</span>
+      <h3>Twin Articulated Stands</h3>
+      <p>Two rear-mounted CNC aluminium stand legs fold completely flat to 0&deg; (slim backpack travel mode) or elevate the laptop hinge to 10&deg; (typing) and 24&deg; (eye-level monitor pairing), opening a clear thermal intake plenum above the base fans.</p>
+    </div>
+    <div class="tier-card">
+      <span class="tier-num">Tier 03 · Modular I/O Spine</span>
+      <h3>Riser Bar &amp; Side Wings</h3>
+      <p>A 5-layer laminated 300 mm hub bar secured by 8 &times; M3 screws, featuring 4 tool-free front cartridge bays, 8 rear I/O ports for hidden cable routing, and chamfered left/right side port wings.</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><span class="mono"><i class="sw" style="background:#1f55c9"></i>Module 01</span><h3>USB-A 3.2 Cartridge</h3><p>5 Gbps USB-A port in a hot-swappable shell with a tactile tool-free release lever.</p></div>
+    <div class="card"><span class="mono"><i class="sw" style="background:#c3c8d0"></i>Module 02</span><h3>HDMI 4K Cartridge</h3><p>4K @ 60 Hz display output—isolates the highest-wear connector for instant replacement.</p></div>
+    <div class="card"><span class="mono"><i class="sw" style="background:#2ee67a"></i>Module 03</span><h3>RJ45 Gigabit Cartridge</h3><p>Full-height Gigabit Ethernet jack with integrated green/amber link and activity LEDs.</p></div>
+    <div class="card"><span class="mono"><i class="sw" style="background:#2f7bff"></i>Module 04</span><h3>M.2 2280 NVMe Tray</h3><p>100 mm wide slide-out SSD bay accepting standard 22 &times; 80 mm NVMe drives for instant storage expansion.</p></div>
+    <div class="card"><span class="mono"><i class="sw" style="background:#19d5ff"></i>Module 05</span><h3>Hub Core &amp; Side Wings</h3><p>Serviceable controller PCB under 8 &times; M3 hex screws + fixed left/right side wings (7 ports).</p></div>
+    <div class="card"><span class="mono"><i class="sw" style="background:#00e5ff"></i>Module 06</span><h3>Removable Dual Fan Tray</h3><p>Drop-in dual 80 mm fan module inside the looped base deck—lifts out cleanly for dust cleaning or swap.</p></div>
+    <div class="card"><span class="mono"><i class="sw" style="background:#8397a9"></i>Module 07</span><h3>Detachable Host Cable</h3><p>Braided USB-C uplink cable with strain relief bushing, replaceable independently when frayed.</p></div>
+  </div>
+</div></section>
+
+<section id="exploded"><div class="wrap">
+  <div class="sh"><span class="mono">03 / Interactive Exploded View</span><h2>Inspect every layer, fan tray &amp; fastener</h2></div>
+  <div class="stage tall"><canvas id="cvExp" aria-label="Exploded 3D assembly of base, cooling fans, twin stands, and modular bar"></canvas>
+    <div class="tag mono">Fig. 2 &middot; Multi-tier CAD assembly &middot; Drag to orbit</div></div>
+  <div class="bar">
+    <div class="grp"><button id="bExp" aria-pressed="false">Explode all</button><button id="bFans" aria-pressed="false">Lift cooling fans</button><button id="bCover" aria-pressed="false">Open cover</button><button id="bSlide" aria-pressed="false">Slide cartridges out</button></div>
+    <div class="grp"><span class="mono">Focus</span><button data-e="exploded">Full stack</button><button data-e="base">Cooling base</button><button data-e="screw">M3 screws</button><button data-e="slots">Cartridge slots</button></div>
+  </div>
+  <div class="legend">
+    <div><b>Tier 1 &middot; Looped Cooling Base</b>342 &times; 290 mm base plate with clean curved front laptop-stop loop, lift-out dual 80 mm fan tray, accessory tray &amp; Qi pad.</div>
+    <div><b>Tier 2 &middot; Twin Stand Legs</b>Two rear-mounted anodized aluminium support legs folding flat to 0&deg; for travel or holding the upper bar at 10&deg; / 24&deg;.</div>
+    <div><b>Tier 3 &middot; 5-Layer Laminated Bar</b>3 mm base, three 3 mm laser-cut spacer plates (9 mm bays), and 3 mm top cover secured by 8 &times; M3 screws.</div>
+    <div><b>Side Wings &amp; Cartridges</b>8 rear-facing ports, chamfered left/right side port wings, and 4 front tool-free replaceable cartridges.</div>
+  </div>
+</div></section>
+
+<section id="replace"><div class="wrap">
+  <div class="sh"><span class="mono">04 / Interactive Repair Simulation</span><h2>Swap a dead HDMI port in under 10 seconds</h2></div>
+  <div class="demo">
+    <div class="stage"><canvas id="cvDemo" aria-label="Interactive demonstration of replacing the HDMI cartridge"></canvas>
+      <div class="tag mono">Interactive simulation &middot; Click the flashing red HDMI port</div></div>
+    <div class="side">
+      <ul class="steps" id="steps">
+        <li><button data-s="1"><i>1</i><span>Detect damaged HDMI port</span></button></li>
+        <li><button data-s="2"><i>2</i><span>Select &amp; unlock HDMI cartridge</span></button></li>
+        <li><button data-s="3"><i>3</i><span>Slide faulty cartridge out (0 tools)</span></button></li>
+        <li><button data-s="4"><i>4</i><span>Insert fresh replacement cartridge</span></button></li>
+        <li><button data-s="5"><i>5</i><span>4K 60 Hz signal restored</span></button></li>
+      </ul>
+      <div class="msg" id="msg"></div>
+      <div class="hud">
+        <div class="ports" id="ports"></div>
+        <div class="mon" id="mon">NO SIGNAL</div>
+      </div>
+      <div class="grp"><button class="primary" id="next">Next step</button><button id="auto">Auto-play demo</button><button id="reset">Reset</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="specs"><div class="wrap">
+  <div class="sh"><span class="mono">05 / Engineering Blueprints &amp; Specs</span><h2>Designed for laser cutting &amp; rapid prototyping</h2></div>
+  <div class="bp"><div class="row" id="bp"></div></div>
+  <div class="tblwrap"><table class="tbl">
+    <tr><th>Base deck &amp; loop</th><td>342 mm wide &times; 290 mm deep &times; 12 mm base height, with curved front retention loop (24 mm lip height)</td></tr>
+    <tr><th>Active cooling system</th><td>2 &times; 80 mm low-profile axial fans embedded in removable rear base tray, vertical airflow onto laptop back</td></tr>
+    <tr><th>Support stands</th><td>2 &times; articulated anodized aluminium stand legs, tri-angle preset: 0&deg; (fold-flat travel mode), 10&deg; (typing), and 24&deg; (elevated)</td></tr>
+    <tr><th>Upper hub bar</th><td>300 mm wide &times; 65 mm deep laminated body (5 &times; 3 mm layers) + 19 mm chamfered side port wings on each end</td></tr>
+    <tr><th>Fasteners &amp; DFM</th><td>8 &times; M3 hex socket screws at 36 mm pitch; flat-sheet 3 mm aluminium/acrylic compatible with laser/waterjet cutting</td></tr>
+    <tr><th>4 Front Cartridges</th><td>USB-A (USB 3.2 Gen 1, 5 Gbps), HDMI 2.0 (4K @ 60 Hz), RJ45 Gigabit Ethernet, M.2 2280 NVMe SSD tray</td></tr>
+    <tr><th>15 Fixed I/O Ports</th><td>Rear bar: 3&times; USB-C, 2&times; USB-A, SD, microSD, 3.5 mm Audio &middot; Right wing: 2&times; USB-A, 1&times; USB-C, Audio &middot; Left wing: SD, microSD, 1&times; USB-C PD</td></tr>
+    <tr><th>Serviceable modules</th><td>4 front cartridges, dual fan tray, USB-C hub PCB, detachable host cable assembly, hinged top cover</td></tr>
+  </table></div>
+</div></section>
+
+<section id="impact"><div class="wrap">
+  <div class="sh"><span class="mono">06 / Circular Impact &amp; Hackathon Evaluation</span><h2>Quantifying e-waste reduction</h2></div>
+  <div class="split">
+    <div><p class="lead">Simulate multiple port failures over a 5-year laptop lifecycle to compare total discarded hardware mass.</p>
+      <div class="calc">
+        <label for="fails">Port failures over product lifespan <output id="failsOut">3</output></label>
+        <input type="range" id="fails" min="1" max="8" value="3">
+        <label for="hubm">Conventional sealed cooling dock mass <output id="hubmOut">180 g</output></label>
+        <input type="range" id="hubm" min="80" max="300" step="10" value="180">
+        <div class="bars">
+          <div class="bar2"><div class="top"><span>Sealed dock (whole unit discarded)</span><b id="tA"></b></div><div class="track"><div class="fill" id="fA" style="background:var(--bad)"></div></div></div>
+          <div class="bar2"><div class="top"><span>RePort (only failed cartridge discarded)</span><b id="tB"></b></div><div class="track"><div class="fill" id="fB" style="background:var(--ok)"></div></div></div>
+        </div>
+        <p class="note" id="calcNote"></p>
+      </div></div>
+    <div><p>By isolating high-wear mechanical connectors into 14 g modular cartridges and making the dual cooling fan tray removable, RePort keeps 92%+ of the device's mass in continuous service.</p>
+      <p>The laminated 3 mm sheet-metal construction allows local makerspaces or repair shops to laser-cut replacement plates and cartridges on demand—eliminating global reverse-logistics shipping for broken peripherals.</p></div>
+  </div>
+
+  <div class="rubric-grid">
+    <div class="rubric-card">
+      <span class="mono">01 · Innovation &amp; Modularity</span>
+      <h3>Hot-Swappable I/O Cartridges</h3>
+      <p>First laptop cooling stand to combine tool-free front port cartridges with side port wings and a lift-out dual fan tray.</p>
+    </div>
+    <div class="rubric-card">
+      <span class="mono">02 · Sustainability &amp; Circularity</span>
+      <h3>92% Waste Reduction</h3>
+      <p>Replaces 14 g cartridges instead of 180 g+ sealed docks, directly addressing the 62 Mt global e-waste crisis.</p>
+    </div>
+    <div class="rubric-card">
+      <span class="mono">03 · Ergonomics &amp; Thermal Design</span>
+      <h3>Active Base Airflow + Dual Tilt</h3>
+      <p>Curved front retention loop secures the laptop at 0&deg; (travel flat), 10&deg;, or 24&deg; while dual 80 mm fans feed cool air directly to the rear thermal zone.</p>
+    </div>
+    <div class="rubric-card">
+      <span class="mono">04 · Manufacturability (DFM)</span>
+      <h3>3 mm Laminated Stack</h3>
+      <p>Built from standard 3 mm laser-cut plates and off-the-shelf M3 fasteners—ready for immediate CNC/laser prototyping.</p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><div class="f-row">
+  <span class="mono">RePort &middot; Modular USB-C Cooling Stand &amp; Riser Bar</span>
+  <span class="mono">Design-a-Thon Product Showcase &middot; Interactive WebGL Prototype</span>
+</div></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ===== RePort 3D Geometry Constants (mm) ===== */
+const W = 294, D = 63, TH = 3, HW = W / 2, HD = D / 2, CD = 38.5, GAP = 28;
+const BASE_W = 342, BASE_D = 290, BASE_H = 12;
+const CARTS = [
+  { id: 'usb',  cx: -118, w: 28,  label: 'USB-A' },
+  { id: 'hdmi', cx: -84,  w: 30,  label: 'HDMI' },
+  { id: 'rj45', cx: -44,  w: 34,  label: 'RJ45' },
+  { id: 'm2',   cx: 34,   w: 100, label: 'M.2 NVMe' }
+];
+
+/* ===== Master Port Metadata Registry (Name, Tier, Spec, Use Case) ===== */
+const PORT_INFO = {
+  'cart_usb': {
+    short: 'USB-A',
+    name: 'USB-A 3.2 Cartridge (Modular Bay 1)',
+    tier: 'Upper Riser Bar · Hot-Swappable Cartridge',
+    spec: 'USB 3.2 Gen 1 · 5 Gbps · Tool-Free Swap',
+    use: 'Connects high-wear USB flash drives, wireless mouse/keyboard dongles, or external hard drives. Slide out to replace if pins bend.'
+  },
+  'cart_hdmi': {
+    short: 'HDMI 2.0',
+    name: 'HDMI 4K Display Cartridge (Modular Bay 2)',
+    tier: 'Upper Riser Bar · Hot-Swappable Cartridge',
+    spec: 'HDMI 2.0 · Up to 3840×2160 @ 60 Hz',
+    use: 'Drives an external 4K monitor or projector. Because HDMI ports suffer the most plug/unplug stress, this cartridge swaps in under 10 seconds.'
+  },
+  'cart_rj45': {
+    short: 'RJ45 LAN',
+    name: 'Gigabit Ethernet Cartridge (Modular Bay 3)',
+    tier: 'Upper Riser Bar · Hot-Swappable Cartridge',
+    spec: '10/100/1000 Mbps RJ45 · Link/Activity LEDs',
+    use: 'Provides low-latency wired internet for video calls, large code pushes, and stable downloads without Wi-Fi drops.'
+  },
+  'cart_m2': {
+    short: 'M.2 NVMe',
+    name: 'M.2 2280 NVMe SSD Tray (Modular Bay 4)',
+    tier: 'Upper Riser Bar · Hot-Swappable Storage',
+    spec: 'PCIe NVMe · 22 × 80 mm SSD · Up to 10 Gbps',
+    use: 'Adds fast external project storage, Time Machine/system backups, or local datasets directly inside the stand—slide out to upgrade drives.'
+  },
+  'wingR_usbA1': {
+    short: 'USB-A (R1)',
+    name: 'Right Wing USB-A Port 1',
+    tier: 'Upper Riser Bar · Right Side Port Wing',
+    spec: 'USB 3.2 Gen 1 · 5 Gbps · 7.5 W',
+    use: 'Ideal for right-handed wired mice, drawing tablets, or quick thumb-drive transfers right beside your mouse pad.'
+  },
+  'wingR_usbA2': {
+    short: 'USB-A (R2)',
+    name: 'Right Wing USB-A Port 2',
+    tier: 'Upper Riser Bar · Right Side Port Wing',
+    spec: 'USB 3.2 Gen 1 · 5 Gbps · 7.5 W',
+    use: 'Connects desktop accessories like a mechanical keyboard, stream deck, or webcam without routing cables across the desk.'
+  },
+  'wingR_usbC': {
+    short: 'USB-C (R)',
+    name: 'Right Wing High-Speed USB-C Port',
+    tier: 'Upper Riser Bar · Right Side Port Wing',
+    spec: 'USB-C 3.2 Gen 2 · 10 Gbps Data',
+    use: 'Connects portable NVMe SSDs, modern smartphones, or USB-C peripherals within easy arm’s reach.'
+  },
+  'wingR_audio': {
+    short: '3.5mm Audio',
+    name: 'Right Wing 3.5 mm Combo Audio Jack',
+    tier: 'Upper Riser Bar · Right Side Port Wing',
+    spec: 'TRRS Stereo Out + Mic In · 24-bit DAC',
+    use: 'Plugs in wired studio headphones, IEMs, or a headset microphone with zero Bluetooth latency.'
+  },
+  'wingL_sd': {
+    short: 'SD Card',
+    name: 'Left Wing Full-Size SD Card Reader',
+    tier: 'Upper Riser Bar · Left Side Port Wing',
+    spec: 'SDXC UHS-II · Up to 312 MB/s',
+    use: 'Offloads RAW photos and 4K video directly from DSLR/mirrorless camera SD cards without needing a separate dongle.'
+  },
+  'wingL_micro': {
+    short: 'microSD',
+    name: 'Left Wing microSD Card Slot',
+    tier: 'Upper Riser Bar · Left Side Port Wing',
+    spec: 'microSDXC UHS-I / UHS-II',
+    use: 'Reads footage and logs from drones, action cameras, Raspberry Pi boards, or handheld consoles.'
+  },
+  'wingL_usbC': {
+    short: 'USB-C PD',
+    name: 'Left Wing USB-C Power Delivery Input',
+    tier: 'Upper Riser Bar · Left Side Port Wing',
+    spec: 'USB-C PD 3.0 · Up to 100 W Pass-Through',
+    use: 'Accepts your laptop’s USB-C wall charger on the left side to power both the laptop, hub, and base cooling fans.'
+  },
+  'rear_usbC1': {
+    short: 'Rear USB-C 1',
+    name: 'Rear Bar USB-C PD & Host Port 1',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'USB-C PD 3.0 · 100 W In / 10 Gbps',
+    use: 'Primary rear power and data connection—keeps thick charger cables tucked cleanly behind the laptop stand.'
+  },
+  'rear_usbC2': {
+    short: 'Rear USB-C 2',
+    name: 'Rear Bar USB-C Display / Data Port 2',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'USB-C 3.2 Gen 2 · 10 Gbps · DP Alt',
+    use: 'Connects secondary USB-C monitors, external RAID arrays, or dock accessories out of sight at the rear.'
+  },
+  'rear_sd': {
+    short: 'Rear SD',
+    name: 'Rear Bar Full-Size SD Card Slot',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'SD / SDHC / SDXC UHS-II Reader',
+    use: 'Semi-permanent high-capacity SD card storage or camera media offload along the rear I/O spine.'
+  },
+  'rear_micro': {
+    short: 'Rear microSD',
+    name: 'Rear Bar microSD Expansion Slot',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'microSD / microSDHC / microSDXC',
+    use: 'Flush rear microSD slot ideal for leaving a dedicated backup or media library card permanently mounted.'
+  },
+  'rear_usbA1': {
+    short: 'Rear USB-A 1',
+    name: 'Rear Bar USB-A Peripheral Port 1',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'USB 3.2 Gen 1 · 5 Gbps · 7.5 W',
+    use: 'Connects permanent desktop gear like a webcam, studio mic, or monitor light bar with hidden rear cable routing.'
+  },
+  'rear_usbA2': {
+    short: 'Rear USB-A 2',
+    name: 'Rear Bar USB-A Peripheral Port 2',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'USB 3.2 Gen 1 · 5 Gbps',
+    use: 'Ideal for wired keyboard/mouse receivers, desktop speakers, or printer cables routed behind the desk.'
+  },
+  'rear_audio': {
+    short: 'Rear Audio',
+    name: 'Rear Bar 3.5 mm Line-Out / Speaker Jack',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: '3.5 mm Stereo Line-Out · 24-bit DAC',
+    use: 'Connects powered desktop monitor speakers at the rear so audio cables never cross your workspace.'
+  },
+  'rear_usbC3': {
+    short: 'Rear USB-C 3',
+    name: 'Rear Bar USB-C Accessory Link',
+    tier: 'Upper Riser Bar · Rear Edge',
+    spec: 'USB-C · 15 W Power & Sync',
+    use: 'Powers Qi charging pucks, desk lamps, or peripheral hubs from the rear of the riser bar.'
+  }
+};
+
+function stdMat(color, metal, rough, extra) {
+  return new THREE.MeshStandardMaterial(Object.assign({ color: color, metalness: metal, roughness: rough }, extra || {}));
+}
+function glowMat(hex, k) {
+  return new THREE.MeshStandardMaterial({ color: 0x000000, emissive: hex, emissiveIntensity: k, roughness: 0.35 });
+}
+function box(w, h, d, mat, x, y, z) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x || 0, y || 0, z || 0);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+function shapeMesh(pts, depth, mat) {
+  const s = new THREE.Shape();
+  pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1]));
+  s.closePath();
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: depth, bevelEnabled: false }), mat);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+/* Laminated upper chassis layer shape */
+function outlineShape(notches, hole) {
+  const r = 4, s = new THREE.Shape();
+  s.moveTo(-HW + r, HD);
+  s.lineTo(HW - r, HD);
+  s.quadraticCurveTo(HW, HD, HW, HD - r);
+  s.lineTo(HW, -HD + r);
+  s.quadraticCurveTo(HW, -HD, HW - r, -HD);
+  notches.slice().sort((a, b) => b.cx - a.cx).forEach(n => {
+    const x2 = n.cx + n.w / 2 + 0.4, x1 = n.cx - n.w / 2 - 0.4;
+    s.lineTo(x2, -HD); s.lineTo(x2, -HD + CD); s.lineTo(x1, -HD + CD); s.lineTo(x1, -HD);
+  });
+  s.lineTo(-HW + r, -HD);
+  s.quadraticCurveTo(-HW, -HD, -HW, -HD + r);
+  s.lineTo(-HW, HD - r);
+  s.quadraticCurveTo(-HW, HD, -HW + r, HD);
+  if (hole) {
+    const h = new THREE.Path();
+    h.moveTo(-140, 9.3); h.lineTo(142, 9.3); h.lineTo(142, 24.5); h.lineTo(-140, 24.5); h.closePath();
+    s.holes.push(h);
+  }
+  return s;
+}
+function layerMesh(notches, hole, mat) {
+  const g = new THREE.ExtrudeGeometry(outlineShape(notches, hole), {
+    depth: 2.5, bevelEnabled: true, bevelThickness: 0.25, bevelSize: 0.25, bevelSegments: 2, curveSegments: 6
+  });
+  g.rotateX(-Math.PI / 2); g.translate(0, 0.25, 0);
+  const m = new THREE.Mesh(g, mat);
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
+
+/* Interactive Port Builder: face normal is +x, hole runs toward -x, includes selection ring + hit box */
+function mkPort(type, M, portKey) {
+  const g = new THREE.Group();
+  if (portKey) g.userData.portKey = portKey;
+  const dims = { usbA: [13, 6.2], usbC: [9, 3.2], sd: [25, 2.4], micro: [11.5, 1.5] };
+  let hlMesh, hitMesh;
+
+  if (type === 'audio') {
+    const rim = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 0.5, 20), M.steel);
+    rim.rotation.z = Math.PI / 2; rim.position.x = 0.1; g.add(rim);
+    const hole = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.4, 0.8, 20), M.deep);
+    hole.rotation.z = Math.PI / 2; hole.position.x = 0.25; g.add(hole);
+
+    const ringGeo = new THREE.TorusGeometry(4.4, 0.65, 8, 24);
+    hlMesh = new THREE.Mesh(ringGeo, new THREE.MeshBasicMaterial({ color: 0x19d5ff, transparent: true, opacity: 0 }));
+    hlMesh.rotation.y = Math.PI / 2; hlMesh.position.x = 0.45;
+    g.add(hlMesh);
+
+    hitMesh = new THREE.Mesh(new THREE.BoxGeometry(5, 11, 11), new THREE.MeshBasicMaterial({ visible: false }));
+    g.add(hitMesh);
+  } else {
+    const w = dims[type][0], h = dims[type][1];
+    g.add(box(0.5, h + 1.2, w + 1.2, M.steel, 0.1, 0, 0));
+    g.add(box(0.8, h, w, M.deep, 0.25, 0, 0));
+    if (type === 'usbA') g.add(box(0.9, 1.4, w - 3, stdMat(0x1f55c9, 0.1, 0.5), 0.3, -1, 0));
+    if (type === 'usbC') g.add(box(0.9, 0.8, w - 3, M.gold, 0.3, 0, 0));
+
+    const eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(1.4, h + 3.2, w + 3.2));
+    hlMesh = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x19d5ff, transparent: true, opacity: 0 }));
+    hlMesh.position.x = 0.4;
+    g.add(hlMesh);
+
+    hitMesh = new THREE.Mesh(new THREE.BoxGeometry(5, Math.max(h + 6, 10), w + 5), new THREE.MeshBasicMaterial({ visible: false }));
+    g.add(hitMesh);
+  }
+
+  g.userData.hlMesh = hlMesh;
+  g.userData.hitMesh = hitMesh;
+  return g;
+}
+
+/* Front hot-swappable cartridge builder */
+function buildCartridge(c, M) {
+  const g = new THREE.Group();
+  g.userData.cart = c.id;
+  g.userData.portKey = 'cart_' + c.id;
+  const h = 8.4, bodyD = CD - 1.4, zf = HD, w = c.w;
+  const stripMat = glowMat(0x19d5ff, 2.2);
+  g.userData.strip = stripMat;
+  g.add(box(w, h + 0.2, 2.2, M.black, 0, 0, zf + 0.4));
+  const fz = zf + 1.52;
+  const strip = box(w - 8, 0.5, 0.3, stripMat, 0, -h / 2 + 0.9, fz); strip.castShadow = false; g.add(strip);
+  g.add(box(6, 1.6, 1.2, M.alu, 0, h / 2 - 1.2, zf + 1.9));
+  if (c.id !== 'm2') {
+    g.add(box(w - 1, h, bodyD, M.black, 0, 0, zf - 0.7 - bodyD / 2));
+    g.add(box(w - 6, 5, 1.2, M.gold, 0, 0, zf - 0.7 - bodyD - 0.4));
+  }
+  if (c.id === 'usb') {
+    g.add(box(14.4, 6.6, 0.25, M.steel, 0, 0.2, fz));
+    g.add(box(12.8, 5.2, 0.5, M.deep, 0, 0.2, fz + 0.05));
+    g.add(box(10.8, 1.5, 0.6, stdMat(0x1f55c9, 0.1, 0.5), 0, -0.7, fz + 0.1));
+  }
+  if (c.id === 'hdmi') {
+    const pts = [[-7.4, 2.5], [7.4, 2.5], [7.4, -0.4], [5.7, -2.5], [-5.7, -2.5], [-7.4, -0.4]];
+    const rim = shapeMesh(pts, 0.25, M.steel); rim.scale.set(1.12, 1.15, 1); rim.position.set(0, 0.2, fz); g.add(rim);
+    const hole = shapeMesh(pts, 0.5, M.deep); hole.position.set(0, 0.2, fz + 0.05); g.add(hole);
+    g.add(box(9.5, 0.7, 0.6, M.gold, 0, 1.2, fz + 0.12));
+  }
+  if (c.id === 'rj45') {
+    g.add(box(16, 7.2, 0.25, M.steel, 0, 0.2, fz));
+    g.add(box(11.8, 5.6, 0.5, M.deep, 0, 0.1, fz + 0.05));
+    g.add(box(4.2, 1.2, 0.6, M.deep, 0, 3.0, fz + 0.05));
+    g.add(box(1.3, 1.3, 0.3, glowMat(0x2ee67a, 2.5), -w / 2 + 3, 2.4, fz));
+    g.add(box(1.3, 1.3, 0.3, glowMat(0xffb020, 2.5), w / 2 - 3, 2.4, fz));
+  }
+  if (c.id === 'm2') {
+    g.add(box(w - 1, 1.2, bodyD, M.black, 0, -h / 2 + 0.6, zf - 0.7 - bodyD / 2));
+    g.add(box(1.2, h, bodyD, M.black, -w / 2 + 0.6, 0, zf - 0.7 - bodyD / 2));
+    g.add(box(1.2, h, bodyD, M.black, w / 2 - 0.6, 0, zf - 0.7 - bodyD / 2));
+    g.add(box(w - 6, 5, 1.2, M.gold, 0, -1, zf - 0.7 - bodyD - 0.4));
+    const bz = zf - 14;
+    g.add(box(80, 0.8, 22, M.pcb, 0, -h / 2 + 3.2, bz));
+    g.add(box(14, 1.1, 14, M.chip, -26, -h / 2 + 3.9, bz));
+    g.add(box(11, 1.0, 11, M.chip, -4, -h / 2 + 3.9, bz));
+    g.add(box(11, 1.0, 11, M.chip, 16, -h / 2 + 3.9, bz));
+    g.add(box(8, 1.0, 12, M.alu, 34, -h / 2 + 3.9, bz));
+    for (let i = -3; i <= 3; i++) g.add(box(0.9, 4.6, 0.3, M.deep, i * 5.2 - 6, 0.2, fz));
+    g.add(box(18, 1.0, 0.3, glowMat(0x2f7bff, 2.2), 28, 0.2, fz));
+  }
+  const eg = new THREE.EdgesGeometry(new THREE.BoxGeometry(w + 1.8, h + 1.8, CD + 3.4));
+  const ol = new THREE.LineSegments(eg, new THREE.LineBasicMaterial({ color: 0x19d5ff, transparent: true, opacity: 0 }));
+  ol.position.set(0, 0, zf - (CD + 3) / 2 + 2.2);
+  g.add(ol); g.userData.outline = ol;
+  g.userData.baseX = c.cx;
+  return g;
+}
+
+/* Dual 80mm axial cooling fan assembly */
+function buildCoolingFan(M) {
+  const fg = new THREE.Group();
+  const R = 40;
+  const shroud = new THREE.Mesh(
+    new THREE.RingGeometry(R - 4, R + 2, 48),
+    stdMat(0x161b22, 0.8, 0.4, { side: THREE.DoubleSide })
+  );
+  shroud.rotation.x = -Math.PI / 2; shroud.position.y = 0.8; fg.add(shroud);
+
+  const ledRing = new THREE.Mesh(new THREE.TorusGeometry(R - 1, 0.9, 10, 56), glowMat(0x19d5ff, 2.6));
+  ledRing.rotation.x = Math.PI / 2; ledRing.position.y = 1.1; fg.add(ledRing);
+  fg.userData.led = ledRing.material;
+
+  const well = new THREE.Mesh(new THREE.CylinderGeometry(R - 2, R - 2, 4, 40), M.deep);
+  well.position.y = -1.5; fg.add(well);
+
+  [18, 28].forEach(gr => {
+    const gRing = new THREE.Mesh(new THREE.TorusGeometry(gr, 0.55, 6, 40), M.alu);
+    gRing.rotation.x = Math.PI / 2; gRing.position.y = 1.2; fg.add(gRing);
+  });
+  for (let a = 0; a < 4; a++) {
+    const strut = box(R * 1.9, 0.8, 1.2, M.alu, 0, 1.1, 0);
+    strut.rotation.y = (a * Math.PI) / 4;
+    fg.add(strut);
+  }
+
+  const rotor = new THREE.Group();
+  rotor.position.y = -0.2;
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 2.4, 28), M.alu);
+  rotor.add(hub);
+  const hubCap = new THREE.Mesh(new THREE.TorusGeometry(7, 0.5, 6, 28), glowMat(0x19d5ff, 1.8));
+  hubCap.rotation.x = Math.PI / 2; hubCap.position.y = 1.25; rotor.add(hubCap);
+
+  const bladeMat = stdMat(0x232931, 0.65, 0.35);
+  for (let i = 0; i < 7; i++) {
+    const ang = (i / 7) * Math.PI * 2;
+    const pivot = new THREE.Group();
+    pivot.rotation.y = ang;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(24, 0.6, 8.5), bladeMat);
+    blade.position.set(22, 0, 0);
+    blade.rotation.x = 0.42;
+    blade.rotation.z = 0.08;
+    pivot.add(blade);
+    rotor.add(pivot);
+  }
+  fg.add(rotor);
+  fg.userData.rotor = rotor;
+  return fg;
+}
+
+/* Complete Looped Base Deck + Dual Fans + Interactive Front Ports */
+function buildBaseDeck(M, portRegistry) {
+  const baseGrp = new THREE.Group();
+  const fanTray = new THREE.Group();
+
+  const slab = box(BASE_W, BASE_H, BASE_D - 14, M.base, 0, BASE_H / 2, -7);
+  baseGrp.add(slab);
+
+  const inlay = box(BASE_W - 10, 0.5, BASE_D - 24, stdMat(0x181c22, 0.7, 0.48), 0, BASE_H + 0.25, -7);
+  inlay.castShadow = false; baseGrp.add(inlay);
+
+  [-1, 1].forEach(s => {
+    const sg = box(0.9, 1.3, BASE_D - 28, glowMat(0x19d5ff, 2.5), s * (BASE_W / 2 + 0.1), BASE_H / 2, -7);
+    sg.castShadow = false; baseGrp.add(sg);
+  });
+
+  // Front Curved Structural Base Loop
+  const loopCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 1.5, BASE_D / 2 - 14),
+    new THREE.Vector3(0, 3.0, BASE_D / 2 + 4),
+    new THREE.Vector3(0, 13.0, BASE_D / 2 + 9),
+    new THREE.Vector3(0, 23.0, BASE_D / 2 + 3),
+    new THREE.Vector3(0, 24.0, BASE_D / 2 - 6)
+  ]);
+  const loopGeo = new THREE.TubeGeometry(loopCurve, 28, 3.2, 12, false);
+  [-1, 1].forEach(s => {
+    const sideLoop = new THREE.Mesh(loopGeo, M.alu);
+    sideLoop.position.x = s * (BASE_W / 2 - 10);
+    sideLoop.castShadow = true; baseGrp.add(sideLoop);
+  });
+  const frontLip = box(BASE_W - 14, 15, 7, M.alu, 0, 14.5, BASE_D / 2 + 2);
+  frontLip.rotation.x = -0.22; baseGrp.add(frontLip);
+  const frontTopStop = box(BASE_W - 14, 4, 11, M.base, 0, 22.5, BASE_D / 2 - 2);
+  baseGrp.add(frontTopStop);
+  const loopGlow = box(BASE_W - 26, 1.3, 0.9, glowMat(0x19d5ff, 2.9), 0, 13.5, BASE_D / 2 + 6.2);
+  loopGlow.castShadow = false; baseGrp.add(loopGlow);
+
+  // Front base retention loop kept clean with continuous cyan light bar (ports relocated to rear riser bar)
+
+  // Forward utility zone: Accessory tray, Qi wireless pad, cable channel
+  baseGrp.add(box(76, 0.6, 42, M.deep, -96, BASE_H + 0.3, 86));
+  [[76, 0.8, 0, -21], [76, 0.8, 0, 21]].forEach(e => {
+    const b = box(e[0], 0.4, e[1], glowMat(0x19d5ff, 2.2), -96, BASE_H + 0.65, 86 + e[3]);
+    b.castShadow = false; baseGrp.add(b);
+  });
+  [[0.8, 42, -38], [0.8, 42, 38]].forEach(e => {
+    const b = box(e[0], 0.4, e[1], glowMat(0x19d5ff, 2.2), -96 + e[2], BASE_H + 0.65, 86);
+    b.castShadow = false; baseGrp.add(b);
+  });
+
+  const qiPad = new THREE.Mesh(new THREE.CylinderGeometry(27, 27, 0.7, 48), stdMat(0x12151a, 0.4, 0.45));
+  qiPad.position.set(96, BASE_H + 0.5, 86); qiPad.receiveShadow = true; baseGrp.add(qiPad);
+  [[24, 0.75], [12, 0.6]].forEach(r => {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r[0], r[1], 8, 56), glowMat(0x19d5ff, 2.6));
+    ring.rotation.x = Math.PI / 2; ring.position.set(96, BASE_H + 0.95, 86); baseGrp.add(ring);
+  });
+
+  baseGrp.add(box(88, 0.6, 3.6, M.deep, 0, BASE_H + 0.3, 86));
+  [-30, 0, 30].forEach(x => baseGrp.add(box(5, 2.4, 6.4, M.alu, x, BASE_H + 1.2, 86)));
+
+  // Dual 80mm Axial Cooling Fans inside removable fan tray
+  const fanFrame = box(210, 2.5, 96, stdMat(0x141920, 0.75, 0.45), 0, BASE_H + 0.1, -35);
+  fanTray.add(fanFrame);
+  const fanL = buildCoolingFan(M); fanL.position.set(-56, BASE_H + 0.8, -35); fanTray.add(fanL);
+  const fanR = buildCoolingFan(M); fanR.position.set(56, BASE_H + 0.8, -35); fanTray.add(fanR);
+
+  [-136, 136].forEach(sx => {
+    baseGrp.add(box(24, 4, 28, M.alu, sx, BASE_H + 1.5, -124));
+  });
+
+  baseGrp.add(fanTray);
+  return { baseGrp, fanTray, fans: [fanL, fanR] };
+}
+
+/* Complete Upper Modular Riser Bar + Side Port Wings */
+function buildUpperBar(M, portRegistry) {
+  const barGrp = new THREE.Group();
+  const layers = [layerMesh([], false, M.base)];
+  [M.sp1, M.sp2, M.sp3].forEach(m => layers.push(layerMesh(CARTS, true, m)));
+  layers.forEach((l, i) => { l.position.y = i * TH; barGrp.add(l); });
+
+  const seam = box(W + 0.5, 0.35, D + 0.5, glowMat(0x19d5ff, 2.4), 0, 12, 0);
+  seam.castShadow = false; barGrp.add(seam);
+
+  // Hinged top cover
+  const coverPivot = new THREE.Group();
+  coverPivot.position.set(0, 12, -HD);
+  barGrp.add(coverPivot);
+  const cover = layerMesh([], false, M.alu);
+  cover.position.set(0, 0, HD);
+  coverPivot.add(cover);
+
+  const trimA = box(120, 0.25, 0.6, glowMat(0x19d5ff, 2.6), 0, 3.05, HD * 2 - 8); trimA.castShadow = false; coverPivot.add(trimA);
+  const trimB = box(34, 0.25, 0.6, glowMat(0x2f6bff, 2.6), 100, 3.05, HD * 2 - 8); trimB.castShadow = false; coverPivot.add(trimB);
+  for (let i = 0; i < 32; i++) {
+    coverPivot.add(box(3.2, 0.35, 7, M.deep, -118 + i * 7.6, 3.02, HD * 2 - 16));
+  }
+
+  // 8 x M3 hex socket screws
+  const screws = [];
+  for (let i = 0; i < 8; i++) {
+    const s = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.CylinderGeometry(2.85, 2.85, 1.8, 28), M.screw);
+    head.position.y = 0.9; head.castShadow = true;
+    const sock = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.45, 0.6, 6), M.deep);
+    sock.position.y = 1.7;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, 12, 14), M.screw);
+    shaft.position.y = -6;
+    s.add(head, sock, shaft);
+    s.userData.x = -126 + i * 36;
+    s.position.set(s.userData.x, 15, -28);
+    screws.push(s); barGrp.add(s);
+  }
+
+  // Internal electronics
+  const inner = new THREE.Group(); barGrp.add(inner);
+  inner.add(box(238, 7.4, 1.6, M.pcb, -19, 7.5, -10.4));
+  CARTS.forEach(c => inner.add(box(c.w - 8, 5.2, 2.2, M.chip, c.cx, 7.5, -8.4)));
+
+  const hub = new THREE.Group(); barGrp.add(hub);
+  hub.add(box(46, 1.4, 14, M.pcb, 119, 5.2, -17));
+  hub.add(box(12, 1.6, 12, M.chip, 108, 6.7, -17));
+  hub.add(box(22, 3.2, 10, M.alu, 128, 7.2, -17));
+  hub.add(box(14, 0.5, 4.5, stdMat(0xd6a34a, 0.4, 0.5), 96, 8.2, -10.4));
+
+  // Chamfered Side Port Wings (Left & Right ends of upper bar)
+  const wings = [];
+  [-1, 1].forEach(sx => {
+    const wg = new THREE.Group();
+    wg.position.set(sx * (HW + 9.5), 0, 0);
+    wg.add(box(19, 15, D, M.base, 0, 7.5, 0));
+    const ch = box(19, 15, 10, M.base, 0, 7.5, HD + 3);
+    ch.rotation.y = -sx * 0.48; wg.add(ch);
+    const specs = sx > 0
+      ? [['usbA', -22, 'wingR_usbA1'], ['usbA', -7, 'wingR_usbA2'], ['usbC', 8, 'wingR_usbC'], ['audio', 21, 'wingR_audio']]
+      : [['sd', -15, 'wingL_sd'], ['micro', 4, 'wingL_micro'], ['usbC', 17, 'wingL_usbC']];
+    specs.forEach(sp => {
+      const pt = mkPort(sp[0], M, sp[2]);
+      pt.position.set(sx * 9.5, 7.5, sp[1]);
+      if (sx < 0) pt.rotation.y = Math.PI;
+      wg.add(pt);
+      if (portRegistry) portRegistry[sp[2]] = pt;
+    });
+    const vl = box(0.8, 11, 0.6, glowMat(0x19d5ff, 2.8), sx * 8, 7.5, HD + 0.3);
+    vl.castShadow = false; wg.add(vl);
+    barGrp.add(wg);
+    wings.push({ g: wg, sx });
+  });
+
+  // 8 Rear Auxiliary Ports integrated along the rear face (-HD) of the upper riser bar
+  const rearPorts = [
+    ['usbC', -124, 'rear_usbC1'],
+    ['usbC', -106, 'rear_usbC2'],
+    ['sd',    -78, 'rear_sd'],
+    ['micro', -50, 'rear_micro'],
+    ['usbA',  -18, 'rear_usbA1'],
+    ['usbA',    4, 'rear_usbA2'],
+    ['audio',  26, 'rear_audio'],
+    ['usbC',   48, 'rear_usbC3']
+  ];
+  rearPorts.forEach(sp => {
+    const pt = mkPort(sp[0], M, sp[2]);
+    pt.rotation.y = Math.PI / 2; // +x normal rotated +90° around Y points toward -z (rear face)
+    pt.position.set(sp[1], 7.5, -HD - 0.1);
+    barGrp.add(pt);
+    if (portRegistry) portRegistry[sp[2]] = pt;
+  });
+
+  // Rear cable strain relief + coiled host cable (positioned at x = 128, clear of rear ports)
+  const cableGrp = new THREE.Group(); barGrp.add(cableGrp);
+  const bush = new THREE.Mesh(new THREE.CylinderGeometry(3.6, 4.6, 7, 20), M.black);
+  bush.rotation.x = Math.PI / 2; bush.position.set(128, 7.5, -HD - 3.5); bush.castShadow = true; cableGrp.add(bush);
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(128, 7.5, -HD - 6),
+    new THREE.Vector3(128, 5.0, -HD - 24),
+    new THREE.Vector3(110, 2.5, -HD - 46),
+    new THREE.Vector3(60, 2.5, -HD - 54),
+    new THREE.Vector3(15, 2.5, -HD - 44)
+  ]);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 2.2, 12, false), M.cable);
+  tube.castShadow = true; cableGrp.add(tube);
+  const end = curve.getPoint(1), dir = curve.getTangent(1);
+  const plug = new THREE.Group(); plug.position.copy(end);
+  plug.rotation.y = Math.atan2(dir.x, dir.z);
+  plug.add(box(13, 7, 16, M.black, 0, 0, 7));
+  plug.add(box(8.8, 2.6, 11, M.steel, 0, 0, 20));
+  cableGrp.add(plug);
+
+  // 4 Front Cartridges
+  const carts = {};
+  CARTS.forEach(c => {
+    const g = buildCartridge(c, M);
+    g.position.set(c.cx, 7.5, 0);
+    barGrp.add(g);
+    carts[c.id] = g;
+    if (portRegistry) portRegistry['cart_' + c.id] = g;
+  });
+
+  return { barGrp, layers, seam, coverPivot, screws, inner, hub, wings, cableGrp, carts };
+}
+
+/* ===== Main Scene Factory ===== */
+function createRePort(canvas, opts) {
+  opts = opts || {};
+  const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.18;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.Fog(0x060a10, 1200, 2900);
+  const camera = new THREE.PerspectiveCamera(30, 1, 5, 4500);
+
+  const envScene = new THREE.Scene();
+  envScene.add(new THREE.Mesh(new THREE.SphereGeometry(100, 24, 16), new THREE.MeshBasicMaterial({ color: 0x0a1018, side: THREE.BackSide })));
+  function panel(w, h, x, y, z, c) {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+    m.position.set(x, y, z); m.lookAt(0, 0, 0); envScene.add(m);
+  }
+  panel(70, 22, 0, 70, 20, new THREE.Color(7, 7, 7.5));
+  panel(16, 60, -80, 20, 30, new THREE.Color(3, 3.2, 3.6));
+  panel(16, 60, 80, 10, -20, new THREE.Color(0.4, 3.2, 4.2));
+  panel(90, 8, 0, -10, 80, new THREE.Color(0.5, 1.6, 2.4));
+  const pm = new THREE.PMREMGenerator(renderer);
+  scene.environment = pm.fromScene(envScene, 0.03).texture;
+
+  const key = new THREE.DirectionalLight(0xffffff, 1.08);
+  key.position.set(-240, 460, 340); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048);
+  Object.assign(key.shadow.camera, { left: -450, right: 450, top: 450, bottom: -450, near: 50, far: 1800 });
+  key.shadow.bias = -0.0004; scene.add(key);
+
+  const rimA = new THREE.PointLight(0x19d5ff, 1.5, 1000); rimA.position.set(280, 90, 240); scene.add(rimA);
+  const rimB = new THREE.PointLight(0x2f6bff, 1.3, 1000); rimB.position.set(-280, 100, -180); scene.add(rimB);
+
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(3400, 3400), stdMat(0x090f17, 0.35, 0.55));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+  const grid = new THREE.GridHelper(1800, 72, 0x116075, 0x0b2230);
+  grid.position.y = 0.05; grid.material.transparent = true; grid.material.opacity = 0.45; scene.add(grid);
+
+  const M = {
+    alu: stdMat(0x484f59, 0.9, 0.3), base: stdMat(0x2c323a, 0.88, 0.36),
+    sp1: stdMat(0x383e46, 0.88, 0.36), sp2: stdMat(0x333941, 0.88, 0.36), sp3: stdMat(0x2f353c, 0.88, 0.36),
+    black: stdMat(0x0c0d10, 0.15, 0.5), deep: stdMat(0x020203, 0.1, 0.8),
+    steel: stdMat(0xc8cdd5, 1, 0.22), gold: stdMat(0xc9a24a, 1, 0.3),
+    pcb: stdMat(0x0b3a3a, 0.3, 0.55), chip: stdMat(0x111317, 0.3, 0.45),
+    screw: stdMat(0x9aa1ab, 1, 0.28, { transparent: true, opacity: 1 }), cable: stdMat(0x15171b, 0.1, 0.6)
+  };
+
+  if (opts.mode === 'hero') return buildHeroScene(renderer, scene, camera, M, opts, canvas);
+  if (opts.mode === 'exploded') return buildExplodedScene(renderer, scene, camera, M, opts, canvas);
+  return buildDemoScene(renderer, scene, camera, M, opts, canvas);
+}
+
+/* ===== 1. HERO PRODUCT SCENE ===== */
+function buildHeroScene(renderer, scene, camera, M, opts, canvas) {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const rad = d => (d * Math.PI) / 180;
+  const portRegistry = {};
+
+  const { baseGrp, fans } = buildBaseDeck(M, portRegistry);
+  scene.add(baseGrp);
+
+  const standLegs = [];
+  [-136, 136].forEach(sx => {
+    const legGrp = new THREE.Group();
+    legGrp.position.set(sx, BASE_H + 2, -124);
+    const arm = box(16, 1, 14, M.alu, 0, 0.5, 0);
+    const stripe = box(1.8, 1, 0.7, glowMat(0x19d5ff, 2.7), 0, 0.5, 7.2);
+    stripe.castShadow = false; arm.add(stripe);
+    const jointTop = new THREE.Mesh(new THREE.CylinderGeometry(6, 6, 18, 20), M.base);
+    jointTop.rotation.z = Math.PI / 2;
+    legGrp.add(arm, jointTop);
+    scene.add(legGrp);
+    standLegs.push({ g: legGrp, arm, jointTop, x: sx });
+  });
+
+  const upper = buildUpperBar(M, portRegistry);
+  scene.add(upper.barGrp);
+
+  // Laptop Assembly
+  const L = 264, LW = 326, DECK = 15;
+  const lapPivot = new THREE.Group();
+  lapPivot.position.set(0, 22, BASE_D / 2 - 9);
+  scene.add(lapPivot);
+
+  const deck = box(LW, DECK, L, stdMat(0x262b32, 0.85, 0.42), 0, DECK / 2, -L / 2);
+  lapPivot.add(deck);
+  const keyPanel = box(288, 0.3, 112, glowMat(0x19d5ff, 0.85), 0, DECK + 0.25, -158);
+  keyPanel.castShadow = false; lapPivot.add(keyPanel);
+  const keyGeo = new THREE.BoxGeometry(16.5, 2.2, 15);
+  const keyMat = stdMat(0x0d0f13, 0.2, 0.55);
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 15; c++) {
+    const k = new THREE.Mesh(keyGeo, keyMat);
+    k.position.set(-132 + c * 18.8, DECK + 1.3, -110 - r * 18);
+    k.castShadow = true; lapPivot.add(k);
+  }
+  const pad = box(108, 0.5, 66, stdMat(0x2f353d, 0.6, 0.3), 0, DECK + 0.3, -46);
+  pad.castShadow = false; lapPivot.add(pad);
+
+  const lidPivot = new THREE.Group();
+  lidPivot.position.set(0, DECK + 2, -L + 12);
+  lapPivot.add(lidPivot);
+  const LH = 198;
+  lidPivot.add(box(LW, LH, 6, stdMat(0x3b424b, 0.92, 0.3), 0, LH / 2 + 3, 0));
+
+  const sc = document.createElement('canvas'); sc.width = 640; sc.height = 400;
+  const cx = sc.getContext('2d');
+  const gr = cx.createLinearGradient(0, 0, 0, 400);
+  gr.addColorStop(0, '#182848'); gr.addColorStop(0.55, '#1982c4'); gr.addColorStop(1, '#19d5ff');
+  cx.fillStyle = gr; cx.fillRect(0, 0, 640, 400);
+  cx.fillStyle = '#0f172a'; cx.beginPath(); cx.moveTo(0, 400); cx.lineTo(0, 270); cx.lineTo(180, 190); cx.lineTo(360, 285); cx.lineTo(520, 175); cx.lineTo(640, 250); cx.lineTo(640, 400); cx.fill();
+  cx.fillStyle = 'rgba(10,14,26,0.9)'; cx.fillRect(0, 372, 640, 28);
+  const tex = new THREE.CanvasTexture(sc); tex.encoding = THREE.sRGBEncoding;
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(LW - 18, LH - 18), new THREE.MeshBasicMaterial({ map: tex }));
+  screen.position.set(0, LH / 2 + 3, 3.2); lidPivot.add(screen);
+
+  const em = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0x19d5ff, emissiveIntensity: 2.5, roughness: 0.4, side: THREE.DoubleSide });
+  const poly = pts => { const s = new THREE.Shape(); pts.forEach((p, i) => i ? s.lineTo(p[0], p[1]) : s.moveTo(p[0], p[1])); s.closePath(); return new THREE.Mesh(new THREE.ShapeGeometry(s), em); };
+  const logo = new THREE.Group();
+  logo.add(poly([[-65, -12], [-8, 22], [68, 40], [36, 10], [-6, -4]]));
+  logo.add(poly([[-32, -28], [8, -10], [48, -4], [20, -26]]));
+  logo.position.set(0, LH / 2 + 6, -3.2); lidPivot.add(logo);
+
+  const arrows = [];
+  [-82, -56, -30, 30, 56, 82].forEach((x, i) => {
+    const m = new THREE.MeshStandardMaterial({ color: 0x000000, emissive: 0x19d5ff, emissiveIntensity: 3.0, transparent: true, opacity: 0, roughness: 0.35 });
+    const g = new THREE.Group();
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(5.5, 11, 14), m); cone.position.y = 5.5;
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, 11, 10), m); shaft.position.y = -5.5;
+    g.add(cone, shaft); scene.add(g);
+    arrows.push({ g, m, x, z: -35 + (i % 2 === 0 ? -12 : 12), ph: i / 6 });
+  });
+
+  // Floating 3D-projected DOM Labels Setup (Hidden by default on load)
+  const labelsLayer = opts.labelsEl;
+  const labelNodes = {};
+  let showLabels = false;
+  if (labelsLayer) {
+    Object.keys(PORT_INFO).forEach(key => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'plab';
+      btn.textContent = PORT_INFO[key].short;
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        selectPort(key, true);
+      });
+      labelsLayer.appendChild(btn);
+      labelNodes[key] = btn;
+    });
+  }
+
+  let selectedPort = null;
+  function selectPort(key, focusCam) {
+    selectedPort = key;
+    Object.keys(labelNodes).forEach(k => {
+      labelNodes[k].classList.toggle('active', k === key);
+    });
+    if (opts.onSelectPort) opts.onSelectPort(key, key ? PORT_INFO[key] : null);
+
+    if (key && focusCam && portRegistry[key]) {
+      spinning = false;
+      if (opts.onStopSpin) opts.onStopSpin();
+      const wp = new THREE.Vector3();
+      portRegistry[key].getWorldPosition(wp);
+      camGoal.tx = wp.x * 0.65;
+      camGoal.ty = wp.y + 8;
+      camGoal.tz = wp.z * 0.65;
+      if (key.startsWith('wingR')) { camGoal.th = Math.PI / 2; camGoal.ph = 0.2; camGoal.r = 320; }
+      else if (key.startsWith('wingL')) { camGoal.th = -Math.PI / 2; camGoal.ph = 0.2; camGoal.r = 320; }
+      else if (key.startsWith('cart_')) { camGoal.th = 0.22; camGoal.ph = 0.26; camGoal.r = 360; }
+      else if (key.startsWith('rear_')) { camGoal.th = Math.PI; camGoal.ph = 0.25; camGoal.r = 360; }
+      const d = camGoal.th - cam.th;
+      camGoal.th = cam.th + Math.atan2(Math.sin(d), Math.cos(d));
+    }
+  }
+
+  const cur = { a: 10, fan: 2, cover: 0, usb: 0, hdmi: 0, rj45: 0, m2: 0 };
+  const goal = Object.assign({}, cur);
+  const cam = { th: 0.65, ph: 0.34, r: 960, tx: 0, ty: 85, tz: -10 };
+  const camGoal = Object.assign({}, cam);
+
+  const VIEWS = {
+    iso:       () => ({ th: 0.65, ph: 0.34, r: 960, t: [0, 85, -10] }),
+    front:     () => ({ th: 0, ph: 0.14, r: 920, t: [0, 85, 0] }),
+    rear:      () => ({ th: Math.PI, ph: 0.22, r: 920, t: [0, 85, -30] }),
+    top:       () => ({ th: 0, ph: 1.46, r: 940, t: [0, 0, -10] }),
+    side:      () => ({ th: Math.PI / 2, ph: 0.08, r: 920, t: [0, 85, -10] }),
+    fans:      () => ({ th: 0.42, ph: 0.62, r: 340, t: [0, 16, -35] }),
+    loop:      () => ({ th: 0.38, ph: 0.35, r: 340, t: [0, 16, 138] }),
+    stands:    () => ({ th: 2.35, ph: 0.28, r: 380, t: [120, 48, -118] }),
+    screw:     () => ({ th: 2.65, ph: 0.68, r: 280, t: [60, 75, -125] }),
+    slots:     () => ({ th: 0.35, ph: 0.25, r: 320, t: [-65, 65, -90] }),
+    sideports: () => ({ th: Math.PI / 2, ph: 0.15, r: 250, t: [165, 65, -110] }),
+    sideL:     () => ({ th: -Math.PI / 2, ph: 0.15, r: 250, t: [-165, 65, -110] }),
+    rearports: () => ({ th: Math.PI, ph: 0.24, r: 340, t: [-35, 65, -135] })
+  };
+
+  let spinning = !!opts.spin, dragging = false, running = true, last = performance.now(), tAcc = 0, fanRot = 0;
+
+  function view(name) {
+    const f = VIEWS[name]; if (!f) return;
+    const v = f();
+    camGoal.th = v.th; camGoal.ph = v.ph; camGoal.r = v.r;
+    camGoal.tx = v.t[0]; camGoal.ty = v.t[1]; camGoal.tz = v.t[2];
+    const d = camGoal.th - cam.th;
+    camGoal.th = cam.th + Math.atan2(Math.sin(d), Math.cos(d));
+  }
+  function go(s) { Object.keys(s).forEach(k => { if (k in goal) goal[k] = s[k]; }); }
+
+  const projVec = new THREE.Vector3();
+  const faceDir = new THREE.Vector3();
+  const camDir = new THREE.Vector3();
+
+  function updatePortHighlightsAndLabels(t) {
+    const pulse = 0.55 + 0.45 * Math.sin(t * 6);
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+
+    Object.keys(portRegistry).forEach(key => {
+      const obj = portRegistry[key];
+      const isSel = selectedPort === key;
+
+      if (obj.userData.outline) {
+        obj.userData.outline.material.opacity = isSel ? (0.45 + 0.55 * pulse) : 0;
+        if (obj.userData.strip) {
+          obj.userData.strip.emissive.setHex(isSel ? 0x2ee67a : 0x19d5ff);
+          obj.userData.strip.emissiveIntensity = isSel ? 3.8 : 2.2;
+        }
+      } else if (obj.userData.hlMesh) {
+        obj.userData.hlMesh.material.opacity = isSel ? (0.45 + 0.55 * pulse) : 0;
+      }
+
+      const lbl = labelNodes[key];
+      if (!lbl) return;
+      if (!showLabels || !w || !h) { lbl.style.display = 'none'; return; }
+
+      obj.getWorldPosition(projVec);
+      if (key.startsWith('cart_')) { projVec.z += HD + 6; projVec.y += 7; }
+      else if (key.startsWith('wingR_')) { projVec.x += 12; projVec.y += 6; }
+      else if (key.startsWith('wingL_')) { projVec.x -= 12; projVec.y += 6; }
+      else if (key.startsWith('rear_')) { projVec.z -= 8; projVec.y += 7; }
+
+      camDir.subVectors(camera.position, projVec).normalize();
+      if (key.startsWith('wingR_')) faceDir.set(1, 0.2, 0).normalize();
+      else if (key.startsWith('wingL_')) faceDir.set(-1, 0.2, 0).normalize();
+      else if (key.startsWith('rear_')) faceDir.set(0, 0.25, -1).normalize();
+      else faceDir.set(0, 0.25, 1).normalize();
+
+      const facing = camDir.dot(faceDir) > -0.15 || isSel;
+      projVec.project(camera);
+
+      if (!facing || projVec.z > 1 || projVec.x < -0.96 || projVec.x > 0.96 || projVec.y < -0.94 || projVec.y > 0.94) {
+        lbl.style.display = 'none';
+      } else {
+        lbl.style.display = 'block';
+        const sx = (projVec.x * 0.5 + 0.5) * w;
+        const sy = (-projVec.y * 0.5 + 0.5) * h;
+        lbl.style.left = sx.toFixed(1) + 'px';
+        lbl.style.top = sy.toFixed(1) + 'px';
+      }
+    });
+  }
+
+  function apply(dt, t) {
+    const a = rad(cur.a);
+    lapPivot.rotation.x = a;
+    lidPivot.rotation.x = -rad(14) - a;
+
+    const barZ = BASE_D / 2 - 9 - (L - 16) * Math.cos(a);
+    const barY = 22 + (L - 16) * Math.sin(a) - 15;
+
+    // At 0° travel mode, upper bar sits flush on the rear base sockets (BASE_H + 2)
+    upper.barGrp.position.set(0, Math.max(barY, BASE_H + 2), barZ);
+    upper.barGrp.rotation.x = a * 0.45;
+    upper.coverPivot.rotation.x = -cur.cover * 1.75;
+
+    CARTS.forEach(c => {
+      const pull = (selectedPort === 'cart_' + c.id) ? 0.35 : cur[c.id];
+      upper.carts[c.id].position.z = pull * 24;
+    });
+
+    standLegs.forEach(leg => {
+      const dy = upper.barGrp.position.y + 4 - leg.g.position.y;
+      const dz = upper.barGrp.position.z - 10 - leg.g.position.z;
+      const len = Math.max(Math.sqrt(dy * dy + dz * dz), 2);
+      const pitch = Math.atan2(dz, dy);
+      leg.g.rotation.x = pitch;
+      leg.arm.scale.y = len;
+      leg.arm.position.y = len / 2;
+      leg.jointTop.position.y = len;
+    });
+
+    const rpmSpeed = cur.fan * 7.5;
+    fanRot += dt * rpmSpeed;
+    fans.forEach(fn => {
+      fn.userData.rotor.rotation.y = fanRot;
+      fn.userData.led.emissiveIntensity = cur.fan > 0.1 ? 1.2 + cur.fan * 0.9 : 0.25;
+    });
+
+    const fanTopY = BASE_H + 6;
+    const laptopUnderY = 22 + 165 * Math.sin(a) - 4;
+    arrows.forEach(ar => {
+      if (cur.fan < 0.05) { ar.m.opacity = 0; return; }
+      const speed = 0.35 + cur.fan * 0.35;
+      const p = (t * speed + ar.ph) % 1;
+      ar.g.position.set(ar.x, fanTopY + p * Math.max(laptopUnderY - fanTopY, 18), ar.z);
+      ar.m.opacity = Math.sin(Math.PI * p) * Math.min(cur.fan * 0.5, 0.95);
+    });
+  }
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w && h && (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio()))) {
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.fov = w / h < 0.9 ? 48 : 30; camera.updateProjectionMatrix();
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!running) { last = now; return; }
+    const dt = Math.min((now - last) / 1000, 0.05); last = now; tAcc += dt;
+    resize();
+    const k = 1 - Math.exp(-dt * 4.0);
+    Object.keys(cur).forEach(key => { cur[key] += (goal[key] - cur[key]) * k; });
+    if (spinning && !dragging) { const d = dt * 0.32; camGoal.th += d; cam.th += d; }
+    const kc = 1 - Math.exp(-dt * 4.5);
+    ['th', 'ph', 'r', 'tx', 'ty', 'tz'].forEach(key => { cam[key] += (camGoal[key] - cam[key]) * kc; });
+    camera.position.set(
+      cam.tx + cam.r * Math.sin(cam.th) * Math.cos(cam.ph),
+      cam.ty + cam.r * Math.sin(cam.ph),
+      cam.tz + cam.r * Math.cos(cam.th) * Math.cos(cam.ph)
+    );
+    camera.lookAt(cam.tx, cam.ty, cam.tz);
+    apply(dt, tAcc);
+    scene.updateMatrixWorld(true);
+    updatePortHighlightsAndLabels(tAcc);
+    renderer.render(scene, camera);
+  }
+
+  let px = 0, py = 0, moved = 0;
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  const pickTargets = Object.values(portRegistry);
+
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => {
+    dragging = true; px = e.clientX; py = e.clientY; moved = 0;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove', e => {
+    const r = canvas.getBoundingClientRect();
+    v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    if (!dragging) {
+      ray.setFromCamera(v2, camera);
+      const hoverHits = ray.intersectObjects(pickTargets, true);
+      canvas.style.cursor = hoverHits.length ? 'pointer' : 'grab';
+      return;
+    }
+    camGoal.th -= (e.clientX - px) * 0.008; cam.th -= (e.clientX - px) * 0.008;
+    camGoal.ph = clamp(camGoal.ph + (e.clientY - py) * 0.006, 0.04, 1.5);
+    moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
+    px = e.clientX; py = e.clientY;
+  });
+  canvas.addEventListener('pointerup', e => {
+    dragging = false;
+    if (moved > 6) return;
+    const r = canvas.getBoundingClientRect();
+    v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(v2, camera);
+    const hits = ray.intersectObjects(pickTargets, true);
+    for (const h of hits) {
+      let o = h.object;
+      while (o && !o.userData.portKey) o = o.parent;
+      if (o && o.userData.portKey) {
+        selectPort(o.userData.portKey, false);
+        break;
+      }
+    }
+  });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { running = es[0].isIntersecting; }).observe(canvas);
+  apply(0.016, 0); requestAnimationFrame(frame);
+
+  return {
+    go, view, selectPort,
+    setLabels: v => { showLabels = v; },
+    isLabels: () => showLabels,
+    spin: v => { spinning = v; },
+    isSpinning: () => spinning,
+    zoom: f => { camGoal.r = clamp(camGoal.r * f, 180, 1800); }
+  };
+}
+
+/* ===== 2. EXPLODED MULTI-TIER ASSEMBLY SCENE ===== */
+function buildExplodedScene(renderer, scene, camera, M, opts, canvas) {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const { baseGrp, fanTray, fans } = buildBaseDeck(M, null);
+  scene.add(baseGrp);
+
+  const legs = [-136, 136].map(sx => {
+    const g = new THREE.Group();
+    g.add(box(16, 62, 14, M.alu, 0, 31, 0));
+    const st = box(1.8, 60, 0.7, glowMat(0x19d5ff, 2.6), 0, 31, 7.2);
+    st.castShadow = false; g.add(st);
+    g.position.set(sx, BASE_H, -124);
+    scene.add(g);
+    return g;
+  });
+
+  const upper = buildUpperBar(M, null);
+  upper.barGrp.position.set(0, 74, -110);
+  scene.add(upper.barGrp);
+
+  const cur = { ex: 0, fans: 0, cover: 0, screw: 0, usb: 0, hdmi: 0, rj45: 0, m2: 0 };
+  const goal = Object.assign({}, cur);
+  const cam = { th: 0.68, ph: 0.36, r: 880, tx: 0, ty: 55, tz: -20 };
+  const camGoal = Object.assign({}, cam);
+
+  const VIEWS = {
+    iso:      { th: 0.68, ph: 0.36, r: 880, t: [0, 55, -20] },
+    exploded: { th: 0.72, ph: 0.34, r: 1080, t: [0, 115, -20] },
+    base:     { th: 0.45, ph: 0.62, r: 420, t: [0, 32, -25] },
+    screw:    { th: 2.55, ph: 0.65, r: 220, t: [85, 95, -135] },
+    slots:    { th: 0.38, ph: 0.28, r: 260, t: [-70, 82, -80] }
+  };
+
+  let dragging = false, running = true, last = performance.now(), fanRot = 0;
+
+  function view(name) {
+    const v = VIEWS[name]; if (!v) return;
+    camGoal.th = v.th; camGoal.ph = v.ph; camGoal.r = v.r;
+    camGoal.tx = v.t[0]; camGoal.ty = v.t[1]; camGoal.tz = v.t[2];
+    const d = camGoal.th - cam.th;
+    camGoal.th = cam.th + Math.atan2(Math.sin(d), Math.cos(d));
+  }
+  function go(s) { Object.keys(s).forEach(k => { if (k in goal) goal[k] = s[k]; }); }
+
+  function apply(dt) {
+    fanRot += dt * 6.0;
+    fans.forEach(fn => { fn.userData.rotor.rotation.y = fanRot; });
+    fanTray.position.y = cur.fans * 36 + cur.ex * 24;
+    legs.forEach(g => { g.position.y = BASE_H + cur.ex * 38; });
+
+    upper.barGrp.position.y = 74 + cur.ex * 82;
+    upper.layers.forEach((l, i) => { l.position.y = i * TH + cur.ex * 16 * i; });
+    upper.seam.visible = cur.ex < 0.04 && cur.cover < 0.04;
+
+    upper.coverPivot.position.set(0, 12 + cur.ex * 16 * 4, -HD);
+    upper.coverPivot.rotation.x = -cur.cover * 1.75;
+
+    const sv = cur.ex > 0.05 ? 1 : 1 - clamp(cur.cover * 3, 0, 1);
+    M.screw.opacity = sv;
+    upper.screws.forEach(s => {
+      s.visible = sv > 0.02;
+      s.position.set(s.userData.x, 15 + cur.ex * 16 * 4 + cur.screw * 14, -28);
+      s.rotation.y = cur.screw * Math.PI * 6;
+    });
+
+    upper.inner.position.y = cur.ex * 10;
+    upper.hub.position.y = cur.ex * 18;
+    upper.cableGrp.position.set(0, cur.ex * 14, -cur.ex * 28);
+    upper.wings.forEach(w => { w.g.position.x = w.sx * (HW + 9.5 + cur.ex * 22); });
+
+    CARTS.forEach(c => {
+      const s = cur[c.id];
+      upper.carts[c.id].position.set(c.cx, 7.5 + cur.ex * 34, s * 58 + cur.ex * 46);
+    });
+  }
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w && h && (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio()))) {
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.fov = w / h < 0.9 ? 46 : 30; camera.updateProjectionMatrix();
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!running) { last = now; return; }
+    const dt = Math.min((now - last) / 1000, 0.05); last = now;
+    resize();
+    const k = 1 - Math.exp(-dt * 3.5);
+    Object.keys(cur).forEach(key => { cur[key] += (goal[key] - cur[key]) * k; });
+    const kc = 1 - Math.exp(-dt * 4.5);
+    ['th', 'ph', 'r', 'tx', 'ty', 'tz'].forEach(key => { cam[key] += (camGoal[key] - cam[key]) * kc; });
+    camera.position.set(
+      cam.tx + cam.r * Math.sin(cam.th) * Math.cos(cam.ph),
+      cam.ty + cam.r * Math.sin(cam.ph),
+      cam.tz + cam.r * Math.cos(cam.th) * Math.cos(cam.ph)
+    );
+    camera.lookAt(cam.tx, cam.ty, cam.tz);
+    apply(dt);
+    renderer.render(scene, camera);
+  }
+
+  let px = 0, py = 0;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    camGoal.th -= (e.clientX - px) * 0.008; cam.th -= (e.clientX - px) * 0.008;
+    camGoal.ph = clamp(camGoal.ph + (e.clientY - py) * 0.006, 0.04, 1.5);
+    px = e.clientX; py = e.clientY;
+  });
+  canvas.addEventListener('pointerup', () => { dragging = false; });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { running = es[0].isIntersecting; }).observe(canvas);
+  requestAnimationFrame(frame);
+
+  return { go, view };
+}
+
+/* ===== 3. REPLACEMENT DEMO SCENE ===== */
+function buildDemoScene(renderer, scene, camera, M, opts, canvas) {
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const upper = buildUpperBar(M, null);
+  scene.add(upper.barGrp);
+
+  const newH = buildCartridge(CARTS[1], M);
+  newH.position.set(CARTS[1].cx, 7.5, 0);
+  newH.visible = false;
+  newH.userData.strip.emissive.setHex(0x2ee67a);
+  upper.barGrp.add(newH);
+  upper.carts.newhdmi = newH;
+
+  const cur = { hdmi: 0, newH: 1.7 };
+  const goal = Object.assign({}, cur);
+  const cam = { th: 0.32, ph: 0.34, r: 440, tx: -48, ty: 8, tz: 12 };
+  const camGoal = Object.assign({}, cam);
+  const VIEWS = {
+    demo: { th: 0.32, ph: 0.34, r: 440, t: [-48, 8, 12] },
+    pull: { th: 0.48, ph: 0.38, r: 340, t: [-72, 8, 42] }
+  };
+  const portMode = { usb: 'ok', hdmi: 'fault', rj45: 'ok', m2: 'ok', newhdmi: 'new' };
+  let dragging = false, running = true, last = performance.now(), tAcc = 0;
+
+  function view(name) {
+    const v = VIEWS[name]; if (!v) return;
+    camGoal.th = v.th; camGoal.ph = v.ph; camGoal.r = v.r;
+    camGoal.tx = v.t[0]; camGoal.ty = v.t[1]; camGoal.tz = v.t[2];
+  }
+  function go(s) { Object.keys(s).forEach(k => { if (k in goal) goal[k] = s[k]; }); }
+  function setPort(id, mode) { portMode[id] = mode; }
+
+  function apply() {
+    const s = cur.hdmi;
+    upper.carts.hdmi.position.set(CARTS[1].cx, 7.5 - 12 * Math.max(s - 1, 0), 70 * Math.min(s, 1) + 150 * Math.max(s - 1, 0));
+    upper.carts.hdmi.visible = cur.hdmi < 1.95;
+
+    newH.position.set(CARTS[1].cx, 7.5 + 10 * Math.min(cur.newH, 1) + 14 * Math.max(cur.newH - 1, 0), 85 * Math.min(cur.newH, 1) + 90 * Math.max(cur.newH - 1, 0));
+    newH.visible = cur.newH < 1.65;
+  }
+
+  function lights(t) {
+    Object.keys(portMode).forEach(id => {
+      const g = upper.carts[id]; if (!g) return;
+      const m = g.userData.strip, ol = g.userData.outline, mode = portMode[id];
+      const pulse = 0.5 + 0.5 * Math.sin(t * 5);
+      if (mode === 'fault') { m.emissive.setHex(0xff2d3d); m.emissiveIntensity = 1 + 2.4 * pulse; ol.material.opacity = 0; }
+      else if (mode === 'sel') { m.emissive.setHex(0x19d5ff); m.emissiveIntensity = 3.5; ol.material.color.setHex(0x19d5ff); ol.material.opacity = 0.35 + 0.65 * pulse; }
+      else if (mode === 'new') { m.emissive.setHex(0x2ee67a); m.emissiveIntensity = 2.6; ol.material.opacity = 0; }
+      else { m.emissive.setHex(0x19d5ff); m.emissiveIntensity = 2.2; ol.material.opacity = 0; }
+    });
+  }
+
+  function resize() {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (w && h && (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio()))) {
+      renderer.setSize(w, h, false); camera.aspect = w / h;
+      camera.fov = w / h < 0.9 ? 44 : 30; camera.updateProjectionMatrix();
+    }
+  }
+
+  function frame(now) {
+    requestAnimationFrame(frame);
+    if (!running) { last = now; return; }
+    const dt = Math.min((now - last) / 1000, 0.05); last = now; tAcc += dt;
+    resize();
+    const k = 1 - Math.exp(-dt * 3.2);
+    Object.keys(cur).forEach(key => { cur[key] += (goal[key] - cur[key]) * k; });
+    const kc = 1 - Math.exp(-dt * 4.5);
+    ['th', 'ph', 'r', 'tx', 'ty', 'tz'].forEach(key => { cam[key] += (camGoal[key] - cam[key]) * kc; });
+    camera.position.set(
+      cam.tx + cam.r * Math.sin(cam.th) * Math.cos(cam.ph),
+      cam.ty + cam.r * Math.sin(cam.ph),
+      cam.tz + cam.r * Math.cos(cam.th) * Math.cos(cam.ph)
+    );
+    camera.lookAt(cam.tx, cam.ty, cam.tz);
+    apply(); lights(tAcc);
+    renderer.render(scene, camera);
+  }
+
+  let px = 0, py = 0, moved = 0;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', e => { dragging = true; px = e.clientX; py = e.clientY; moved = 0; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    camGoal.th -= (e.clientX - px) * 0.008; cam.th -= (e.clientX - px) * 0.008;
+    camGoal.ph = clamp(camGoal.ph + (e.clientY - py) * 0.006, 0.04, 1.5);
+    moved += Math.abs(e.clientX - px) + Math.abs(e.clientY - py);
+    px = e.clientX; py = e.clientY;
+  });
+  const ray = new THREE.Raycaster(), v2 = new THREE.Vector2();
+  canvas.addEventListener('pointerup', e => {
+    dragging = false;
+    if (moved > 6 || !opts.onPick) return;
+    const r = canvas.getBoundingClientRect();
+    v2.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(v2, camera);
+    const hits = ray.intersectObjects(Object.values(upper.carts).filter(g => g.visible), true);
+    for (const h of hits) {
+      let o = h.object;
+      while (o && !o.userData.cart) o = o.parent;
+      if (o) { opts.onPick(o.userData.cart); break; }
+    }
+  });
+  canvas.addEventListener('pointercancel', () => { dragging = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { running = es[0].isIntersecting; }).observe(canvas);
+  requestAnimationFrame(frame);
+
+  return { go, view, setPort, cur, goal };
+}
+
+/* ===== Page Wiring ===== */
+(function () {
+  const $ = s => document.querySelector(s), $$ = s => Array.from(document.querySelectorAll(s));
+  const CART_IDS = ['usb', 'hdmi', 'rj45', 'm2'];
+  function mount(id, o) {
+    const c = document.getElementById(id);
+    try {
+      if (typeof THREE === 'undefined') throw new Error('three');
+      return createRePort(c, o);
+    } catch (e) {
+      const p = c.parentElement; c.remove();
+      const m = document.createElement('div');
+      m.style.cssText = 'padding:80px 20px;text-align:center;color:#8397a9;font:13px IBM Plex Mono,monospace';
+      m.textContent = '3D view needs WebGL. Open this page in a modern browser to view the interactive model.';
+      p.prepend(m); return null;
+    }
+  }
+  const slideAll = (sc, v) => { const o = {}; CART_IDS.forEach(k => o[k] = v); sc.go(o); };
+  const timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+
+  /* ---- Hero Wiring + Interactive Port Inspector Card ---- */
+  const card = $('#portCard'), pcTier = $('#pcTier'), pcName = $('#pcName'), pcUse = $('#pcUse'), pcSpec = $('#pcSpec');
+  const spin = $('#spinBtn'), lblBtn = $('#lblBtn'), label = $('#heroView');
+
+  function showPortCard(key, info) {
+    if (!info) {
+      card.classList.add('hidden');
+      return;
+    }
+    pcTier.textContent = info.tier;
+    pcName.textContent = info.name;
+    pcUse.textContent = info.use;
+    pcSpec.textContent = info.spec;
+    card.classList.remove('hidden');
+  }
+
+  const hero = mount('cvHero', {
+    spin: true,
+    mode: 'hero',
+    labelsEl: $('#portLabels'),
+    onSelectPort: showPortCard,
+    onStopSpin: () => { spin.setAttribute('aria-pressed', 'false'); }
+  });
+
+  if (hero) {
+    let curView = 'iso', curFan = 'high';
+    const updLabel = () => { label.textContent = 'View: ' + curView + ' · Fan: ' + curFan; };
+    function mark(btn) { $$('[data-v],[data-c]').forEach(b => b.classList.toggle('on', b === btn)); }
+    function stopSpin() { hero.spin(false); spin.setAttribute('aria-pressed', 'false'); }
+
+    $('#pcClose').addEventListener('click', () => {
+      hero.selectPort(null, false);
+    });
+
+    lblBtn.addEventListener('click', () => {
+      const on = !hero.isLabels();
+      hero.setLabels(on);
+      lblBtn.setAttribute('aria-pressed', String(on));
+    });
+
+    $$('[data-v]').forEach(b => b.addEventListener('click', () => {
+      stopSpin(); mark(b); hero.go({ cover: 0 }); slideAll(hero, 0);
+      hero.view(b.dataset.v); curView = b.textContent.toLowerCase(); updLabel();
+    }));
+    $$('[data-c]').forEach(b => b.addEventListener('click', () => {
+      stopSpin(); mark(b); const k = b.dataset.c;
+      hero.go({ cover: 0 }); slideAll(hero, k === 'slots' ? 0.55 : 0);
+      hero.view(k); curView = b.textContent.toLowerCase(); updLabel();
+      if (k === 'slots') hero.selectPort('cart_hdmi', false);
+      else if (k === 'sideports') hero.selectPort('wingR_usbC', false);
+      else if (k === 'sideL') hero.selectPort('wingL_sd', false);
+      else if (k === 'rearports') hero.selectPort('rear_usbC1', false);
+    }));
+    spin.addEventListener('click', () => {
+      const on = !hero.isSpinning(); hero.spin(on); spin.setAttribute('aria-pressed', String(on));
+      if (on) { hero.go({ cover: 0 }); slideAll(hero, 0); hero.view('iso'); mark($('[data-v="iso"]')); curView = '360°'; updLabel(); }
+    });
+    $$('[data-a]').forEach(b => b.addEventListener('click', () => {
+      $$('[data-a]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      const deg = +b.dataset.a;
+      hero.go({ a: deg });
+      curView = deg === 0 ? '0° travel flat' : 'stand ' + deg + '°';
+      updLabel();
+    }));
+    $$('[data-f]').forEach(b => b.addEventListener('click', () => {
+      $$('[data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      hero.go({ fan: +b.dataset.f }); curFan = b.textContent.toLowerCase(); updLabel();
+    }));
+    $('#zin').addEventListener('click', () => hero.zoom(0.8));
+    $('#zout').addEventListener('click', () => hero.zoom(1.25));
+  }
+
+  /* ---- Exploded Wiring ---- */
+  const exp = mount('cvExp', { mode: 'exploded' });
+  if (exp) {
+    const bE = $('#bExp'), bF = $('#bFans'), bC = $('#bCover'), bS = $('#bSlide');
+    const setP = (b, on) => b.setAttribute('aria-pressed', String(on));
+    bE.addEventListener('click', () => {
+      const on = bE.getAttribute('aria-pressed') !== 'true';
+      setP(bE, on); exp.go({ ex: on ? 1 : 0 }); exp.view(on ? 'exploded' : 'iso');
+    });
+    bF.addEventListener('click', () => {
+      const on = bF.getAttribute('aria-pressed') !== 'true';
+      setP(bF, on); bF.textContent = on ? 'Seat cooling fans' : 'Lift cooling fans';
+      exp.go({ fans: on ? 1 : 0 }); if (on) exp.view('base');
+    });
+    bC.addEventListener('click', () => {
+      const on = bC.getAttribute('aria-pressed') !== 'true';
+      setP(bC, on); bC.textContent = on ? 'Close cover' : 'Open cover';
+      if (on) { exp.go({ screw: 1 }); later(() => exp.go({ cover: 1 }), 700); }
+      else { exp.go({ cover: 0 }); later(() => exp.go({ screw: 0 }), 800); }
+    });
+    bS.addEventListener('click', () => {
+      const on = bS.getAttribute('aria-pressed') !== 'true';
+      setP(bS, on); bS.textContent = on ? 'Slide cartridges in' : 'Slide cartridges out';
+      slideAll(exp, on ? 1 : 0);
+    });
+    $$('[data-e]').forEach(b => b.addEventListener('click', () => exp.view(b.dataset.e)));
+
+    let first = true;
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting && first) {
+        first = false;
+        setTimeout(() => { setP(bE, true); exp.go({ ex: 1 }); exp.view('exploded'); }, 500);
+      }
+    }, { threshold: 0.35 }).observe($('#cvExp'));
+  }
+
+  /* ---- Replacement Demo Wiring ---- */
+  const MSG = [
+    ['Ready', 'The hub is connected, but the external monitor shows no signal.'],
+    ['Step 1 · Select the damaged port', 'The HDMI cartridge is flashing red. Tap it in the 3D view, or press Next step.'],
+    ['Step 2 · Cartridge highlighted', 'HDMI cartridge is outlined. Only this connector module needs replacing—the cooling base and stands stay untouched.'],
+    ['Step 3 · Slide out', 'Pull the release lever and slide the cartridge straight out of the front bay. No tools required.'],
+    ['Step 4 · Insert replacement', 'Slide the replacement HDMI cartridge into the same bay until the lever clicks into the backplane.'],
+    ['Step 5 · Hub working', 'The hub detects the new cartridge and restores 4K @ 60 Hz output while USB-A, Ethernet, NVMe, and base cooling continue uninterrupted.']
+  ];
+  const demo = mount('cvDemo', { mode: 'demo', onPick: id => { if (id === 'hdmi' && step <= 1) setStep(2, true); } });
+  let step = 1;
+  function hud(n) {
+    const h = n <= 2 ? ['FAULT', 'bad'] : n === 3 ? ['REMOVED', 'off'] : n === 4 ? ['DETECTING', 'sel'] : ['OK', 'ok'];
+    const rows = [['USB-A', ['OK', 'ok']], ['HDMI', h], ['RJ45', ['OK', 'ok']], ['M.2 NVMe', ['READY', 'ok']]];
+    $('#ports').innerHTML = rows.map(r => '<div><span>' + r[0] + '</span><span class="pill ' + r[1][1] + '">' + r[1][0] + '</span></div>').join('');
+    const mon = $('#mon'); mon.className = 'mon' + (n === 5 ? ' live' : '');
+    mon.textContent = n === 5 ? '3840×2160 · 60 Hz' : 'NO SIGNAL';
+    $$('#steps button').forEach(b => { const k = +b.dataset.s; b.classList.toggle('on', k === n); b.classList.toggle('done', k < n); });
+    $('#msg').innerHTML = '<b>' + MSG[n][0] + '</b>' + MSG[n][1];
+    $('#next').textContent = n === 5 ? 'Restart' : 'Next step';
+  }
+  function setStep(n, anim) {
+    timers.splice(0).forEach(clearTimeout);
+    step = n;
+    if (demo) {
+      const c = demo.cur, g = demo.goal;
+      const snap = (k, v) => { g[k] = v; if (!anim) c[k] = v; };
+      demo.setPort('newhdmi', 'new');
+      if (n <= 1) { snap('hdmi', 0); g.newH = 1.7; c.newH = 1.7; demo.setPort('hdmi', 'fault'); demo.view('demo'); }
+      if (n === 2) { snap('hdmi', 0); g.newH = 1.7; c.newH = 1.7; demo.setPort('hdmi', 'sel'); demo.view('pull'); }
+      if (n === 3) { g.newH = 1.7; c.newH = 1.7; demo.setPort('hdmi', 'sel'); if (anim) { c.hdmi = Math.min(c.hdmi, 0.05); g.hdmi = 1; } else { g.hdmi = 1; c.hdmi = 1; } demo.view('pull'); }
+      if (n >= 4) { demo.setPort('hdmi', 'fault'); snap('hdmi', 2); if (!anim) { c.newH = 0; } else if (c.newH < 1.2) { c.newH = 1.7; } g.newH = 0; demo.view('pull'); }
+    }
+    hud(n >= 1 ? n : 1);
+  }
+  if (demo) {
+    $$('#steps button').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.s; setStep(k, k === step + 1); }));
+    $('#next').addEventListener('click', () => setStep(step >= 5 ? 1 : step + 1, step < 5));
+    $('#reset').addEventListener('click', () => setStep(1, false));
+    $('#auto').addEventListener('click', () => {
+      setStep(1, false);
+      [2, 3, 4, 5].forEach((n, i) => later(() => setStep(n, true), (i + 1) * 2600));
+    });
+    setStep(1, false);
+  }
+
+  /* ---- Programmatic Engineering SVG Blueprints ---- */
+  (function () {
+    const host = $('#bp'); if (!host) return;
+    const s = 1.35;
+    const X = x => 260 + x * s, Z = z => 220 + z * s;
+    let top = '<svg viewBox="0 0 700 440" role="img" aria-label="Top blueprint view"><text x="35" y="18">TOP VIEW — LOOPED BASE DECK, DUAL COOLING FANS &amp; UPPER MODULAR BAR</text>';
+    top += '<rect class="o" x="' + X(-171) + '" y="' + Z(-145) + '" width="' + 342 * s + '" height="' + 290 * s + '" rx="8"/>';
+    top += '<rect class="f" x="' + X(-164) + '" y="' + Z(133) + '" width="' + 328 * s + '" height="' + 14 * s + '" rx="3"/><text x="' + X(0) + '" y="' + (Z(140) + 3) + '" text-anchor="middle">FRONT RETENTION LOOP</text>';
+    [-56, 56].forEach((fx, idx) => {
+      top += '<circle class="o" cx="' + X(fx) + '" cy="' + Z(-35) + '" r="' + 40 * s + '"/>';
+      top += '<circle class="t" cx="' + X(fx) + '" cy="' + Z(-35) + '" r="' + 11 * s + '"/>';
+      top += '<text x="' + X(fx) + '" y="' + (Z(-35) + 3) + '" text-anchor="middle">FAN ' + (idx + 1) + ' (Ø80)</text>';
+    });
+    top += '<rect class="t" x="' + X(-134) + '" y="' + Z(65) + '" width="' + 76 * s + '" height="' + 42 * s + '"/><text x="' + X(-96) + '" y="' + (Z(86) + 3) + '" text-anchor="middle">TRAY</text>';
+    top += '<circle class="t" cx="' + X(96) + '" cy="' + Z(86) + '" r="' + 27 * s + '"/><text x="' + X(96) + '" y="' + (Z(86) + 3) + '" text-anchor="middle">Qi PAD</text>';
+    top += '<rect class="f" x="' + X(-150) + '" y="' + Z(-142.5) + '" width="' + 300 * s + '" height="' + 65 * s + '" rx="5"/>';
+    top += '<rect class="o" x="' + X(-169) + '" y="' + Z(-142.5) + '" width="' + 19 * s + '" height="' + 65 * s + '"/>';
+    top += '<rect class="o" x="' + X(150) + '" y="' + Z(-142.5) + '" width="' + 19 * s + '" height="' + 65 * s + '"/>';
+    CARTS.forEach(c => {
+      top += '<rect class="f" x="' + X(c.cx - c.w / 2) + '" y="' + Z(-116) + '" width="' + c.w * s + '" height="' + 38.5 * s + '"/><text x="' + X(c.cx) + '" y="' + (Z(-96) + 3) + '" text-anchor="middle">' + c.label + '</text>';
+    });
+    for (let i = 0; i < 8; i++) top += '<circle class="o" cx="' + X(-126 + i * 36) + '" cy="' + Z(-138) + '" r="' + 1.6 * s + '"/>';
+    top += '<line class="d" x1="' + X(-171) + '" y1="428" x2="' + X(171) + '" y2="428"/><text class="dt" x="' + X(0) + '" y="438" text-anchor="middle">342 mm BASE</text>';
+    top += '<line class="d" x1="' + (X(171) + 14) + '" y1="' + Z(-145) + '" x2="' + (X(171) + 14) + '" y2="' + Z(145) + '"/><text class="dt" x="' + (X(171) + 18) + '" y="' + Z(0) + '">290 mm</text></svg>';
+
+    let side = '<svg viewBox="0 0 700 190" role="img" aria-label="Side elevation blueprint"><text x="35" y="16">SIDE ELEVATION — FRONT BASE LOOP, COOLING AIRFLOW &amp; TWIN STANDS (0° TRAVEL / 10° / 24°)</text>';
+    const sx = z => 350 + z * 1.6, sy = y => 165 - y * 1.6;
+    side += '<rect class="f" x="' + sx(-145) + '" y="' + sy(12) + '" width="' + 280 * 1.6 + '" height="' + 12 * 1.6 + '"/>';
+    side += '<path class="o" d="M ' + sx(135) + ' ' + sy(2) + ' Q ' + sx(152) + ' ' + sy(2) + ' ' + sx(150) + ' ' + sy(24) + ' L ' + sx(136) + ' ' + sy(24) + '"/>';
+    side += '<text x="' + (sx(154) + 6) + '" y="' + sy(14) + '">FRONT LOOP</text>';
+    side += '<rect class="o" x="' + sx(-75) + '" y="' + sy(14) + '" width="' + 80 * 1.6 + '" height="' + 5 * 1.6 + '"/>';
+    [-55, -35, -15].forEach(az => {
+      side += '<line class="d" x1="' + sx(az) + '" y1="' + sy(18) + '" x2="' + sx(az) + '" y2="' + sy(48) + '"/>';
+    });
+    side += '<text class="dt" x="' + sx(-35) + '" y="' + sy(52) + '" text-anchor="middle">COOLING AIRFLOW</text>';
+    side += '<line class="o" x1="' + sx(-124) + '" y1="' + sy(12) + '" x2="' + sx(-112) + '" y2="' + sy(66) + '"/>';
+    side += '<rect class="f" x="' + sx(-142) + '" y="' + sy(78) + '" width="' + 65 * 1.6 + '" height="' + 15 * 1.6 + '"/>';
+    side += '<line class="t" x1="' + sx(136) + '" y1="' + sy(22) + '" x2="' + sx(-112) + '" y2="' + sy(76) + '"/>';
+    side += '<text x="' + (sx(-142) - 8) + '" y="' + sy(70) + '" text-anchor="end">5×3 mm BAR</text>';
+    side += '<text x="' + (sx(-126) - 8) + '" y="' + sy(38) + '" text-anchor="end">2× STANDS</text></svg>';
+
+    host.innerHTML = top + side;
+  })();
+
+  /* ---- Sustainability Calculator ---- */
+  (function () {
+    const f = $('#fails'), m = $('#hubm'), CART = 14;
+    function upd() {
+      const n = +f.value, hub = +m.value, A = n * hub, B = n * CART;
+      $('#failsOut').textContent = n; $('#hubmOut').textContent = hub + ' g';
+      $('#tA').textContent = A + ' g'; $('#tB').textContent = B + ' g';
+      $('#fA').style.width = (A / 2400 * 100) + '%'; $('#fB').style.width = Math.max(B / 2400 * 100, 0.8) + '%';
+      $('#calcNote').textContent = 'With ' + n + ' port failure' + (n > 1 ? 's' : '') + ', RePort sends ' + Math.round((1 - CART / hub) * 100) + '% less material to disposal. Assumes a 14 g cartridge.';
+    }
+    f.addEventListener('input', upd); m.addEventListener('input', upd); upd();
+  })();
+})();
+</script>
+</body>
+</html>
